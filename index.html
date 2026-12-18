@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEPA Prophet — Know when light go come</title>
+<meta name="description" content="Community power reports and light forecasts for Ilorin areas.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#06120e;color:#e8f5ee}
+a{color:#34d399}.wrap{max-width:1120px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{font-family:Fraunces,serif;font-size:28px}.logo b{color:#34d399}.pill{border:1px solid #1f4d3a;border-radius:999px;padding:7px 12px;font-size:12px;color:#a7d7c0}
+.hero{padding:42px 0 26px}.hero h1{font-family:Fraunces,serif;font-size:clamp(40px,7vw,76px);line-height:.98;margin:0 0 16px;max-width:760px}
+.hero h1 em{color:#fbbf24;font-style:normal}.hero p{color:#a7c9b8;font-size:18px;max-width:640px;line-height:1.6}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(160deg,#0b2118,#08170f);border:1px solid #17402f;border-radius:22px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#7fb89c;font-weight:700}
+select{width:100%;margin:10px 0 18px;padding:15px;border-radius:14px;background:#06120e;color:#fff;border:1px solid #245c43;font-size:16px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}button{border:0;border-radius:16px;padding:18px;font-weight:800;font-size:16px;cursor:pointer}
+.on{background:#fbbf24;color:#231600}.off{background:#122e21;color:#e8f5ee;border:1px solid #2a5c44}button:active{transform:scale(.98)}
+.status{font-size:13px;color:#8fc7ab;margin-top:12px;min-height:18px}
+.big{font-family:Fraunces,serif;font-size:44px;line-height:1.05;margin:10px 0}.muted{color:#9fc6b1;line-height:1.6}
+.meter{height:12px;background:#102a1e;border-radius:99px;overflow:hidden;margin:14px 0}.meter i{display:block;height:100%;background:linear-gradient(90deg,#059669,#34d399,#fbbf24)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.stat{background:#071a12;border:1px solid #173d2c;border-radius:16px;padding:14px}.stat b{font-size:22px;display:block}.stat span{font-size:11px;color:#7fb89c;text-transform:uppercase;letter-spacing:.08em}
+h2{font-family:Fraunces,serif;font-size:32px;margin:34px 0 14px}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.area{background:#0a1f16;border:1px solid #173d2c;border-radius:18px;padding:16px;cursor:pointer;text-align:left;color:#e8f5ee;width:100%}
+.area:hover{border-color:#34d399}.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px}.g{background:#34d399;box-shadow:0 0 14px #34d399}.r{background:#f87171}.area small{color:#8fc7ab;display:block;margin-top:6px;line-height:1.5}
+.chart{display:flex;align-items:end;gap:10px;height:180px;padding-top:20px}.bar{flex:1;background:linear-gradient(#fbbf24,#059669);border-radius:10px 10px 4px 4px;min-height:8px;position:relative}
+.bar span{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-size:11px;color:#8fc7ab}.bar b{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:12px}
+.feed{display:grid;gap:10px}.feed div{background:#0a1f16;border:1px solid #173d2c;border-radius:14px;padding:13px 15px;color:#c8e6d5;font-size:14px}
+.note{border-left:3px solid #fbbf24;padding:12px 16px;background:#141a0d;border-radius:0 14px 14px 0;color:#d9e8c9;line-height:1.6;margin:22px 0}
+footer{color:#6f9c86;padding:34px 0;font-size:13px;line-height:1.7}
+</style></head><body><div class="wrap">
+<header><div class="logo">NEPA <b>Prophet</b> ⚡</div><div class="pill">Ilorin • Community power intel</div></header>
+<section class="hero"><h1>Know when light go come. <em>Charge before e go.</em></h1>
+<p>Residents report Light On / Light Off for their area. NEPA Prophet learns the pattern and forecasts the likely window — so you fit plan charging, pumping water, and work.</p></section>
+
+<div class="grid">
+<section class="card"><label>Your area</label><select id="area"></select>
+<div class="btns"><button class="on" id="btnOn">💡 Light Don Come</button><button class="off" id="btnOff">🌑 Light Don Go</button></div>
+<div class="status" id="status">Tap one button — your report helps your whole street.</div>
+<div class="stats"><div class="stat"><b id="repCount">0</b><span>Reports</span></div><div class="stat"><b id="onNow">–</b><span>Areas on now</span></div><div class="stat"><b id="avgRel">–</b><span>Avg reliability</span></div></div>
+</section>
+
+<section class="card"><label>Forecast</label><div class="big" id="forecast">—</div><p class="muted" id="advice">—</p>
+<label>Reliability</label><div class="meter"><i id="meter" style="width:50%"></i></div>
+<p class="muted" id="relText">—</p></section>
+</div>
+
+<h2>Live areas</h2><div class="areas" id="areas"></div>
+
+<div class="grid" style="margin-top:8px">
+<section class="card"><h2 style="margin-top:0">Last 7 days pattern</h2><p class="muted" id="chartSub">Hours of light per day</p><div class="chart" id="chart"></div><div style="height:28px"></div></section>
+<section class="card"><h2 style="margin-top:0">Recent reports</h2><div class="feed" id="feed"></div></section>
+</div>
+
+<div class="note"><b>Honest data note:</b> Starter figures are clearly labelled <b>sample data</b> for demo. Your taps are saved on this device (localStorage) and update the forecast instantly. Roadmap beyond electricity: water supply, waste collection, flooding and fuel availability alerts.</div>
+<footer>NEPA Prophet — Govern track concept. Built as a reference/support build; hackathon prototype to be built on site by the registered participant.<br>Forecasts are community-pattern estimates, not a guarantee from the distribution company.</footer>
+</div>
+<script>
+const AREAS=[
+{name:"Tanke",window:"6:00–10:00 PM",rel:72,on:true,hours:[7,8,6,9,7,8,7]},
+{name:"GRA",window:"7:00–11:00 PM",rel:84,on:true,hours:[10,11,9,12,10,11,10]},
+{name:"Challenge",window:"5:30–9:30 PM",rel:63,on:false,hours:[6,5,7,6,8,6,6]},
+{name:"Fate",window:"6:30–10:30 PM",rel:78,on:true,hours:[9,8,10,9,8,9,9]},
+{name:"Adewole",window:"4:00–8:00 PM",rel:55,on:false,hours:[5,6,4,7,5,6,5]},
+{name:"Oja-Oba",window:"7:30–10:30 PM",rel:61,on:false,hours:[6,7,5,6,7,5,6]},
+{name:"Sawmill",window:"3:00–7:00 PM",rel:49,on:false,hours:[4,5,6,4,5,4,5]},
+{name:"Kulende",window:"6:00–11:00 PM",rel:80,on:true,hours:[10,9,11,10,9,10,10]},
+{name:"Irewolede",window:"5:00–9:00 PM",rel:67,on:true,hours:[7,8,7,6,8,7,7]},
+{name:"Oloje",window:"8:00–11:00 PM",rel:58,on:false,hours:[5,6,7,5,6,7,6]},
+{name:"Zango",window:"4:30–8:30 PM",rel:52,on:false,hours:[5,4,6,5,6,5,5]},
+{name:"Airport Area",window:"6:00–9:00 PM",rel:70,on:true,hours:[8,7,9,8,7,8,8]}];
+let reports=[];try{reports=JSON.parse(localStorage.getItem("nepaReports")||"[]")}catch(e){}
+const $=id=>document.getElementById(id), sel=$("area");
+AREAS.forEach(a=>{let o=document.createElement("option");o.value=a.name;o.textContent=a.name;sel.appendChild(o)});
+function areaState(a){let mine=reports.filter(r=>r.area===a.name);let on=mine.length?mine[mine.length-1].on:a.on;
+let rel=Math.max(5,Math.min(97,a.rel+mine.filter(r=>r.on).length*2-mine.filter(r=>!r.on).length*2));return{on,rel,count:mine.length}}
+function render(){
+ let a=AREAS.find(x=>x.name===sel.value)||AREAS[0],s=areaState(a);
+ $("forecast").textContent=a.name+": light likely "+a.window;
+ $("advice").textContent=s.on?"Light dey now — charge phone, power bank and pump water now, no wait.":"Light no dey now — conserve battery. Next likely window na "+a.window+".";
+ $("meter").style.width=s.rel+"%";$("relText").textContent=s.rel+"% reliability • based on sample pattern"+(s.count?" + "+s.count+" of your report(s)":"");
+ $("repCount").textContent=reports.length;
+ let states=AREAS.map(areaState);$("onNow").textContent=states.filter(x=>x.on).length+"/"+AREAS.length;
+ $("avgRel").textContent=Math.round(states.reduce((t,x)=>t+x.rel,0)/AREAS.length)+"%";
+ $("areas").innerHTML=AREAS.map(x=>{let st=areaState(x);return `<button class="area" data-a="${x.name}"><span class="dot ${st.on?'g':'r'}"></span><b>${x.name}</b><small>${st.on?"Light ON now":"Light OFF now"} • ${st.rel}% reliable<br>Likely ${x.window}</small></button>`}).join("");
+ document.querySelectorAll(".area").forEach(b=>b.onclick=()=>{sel.value=b.dataset.a;render();window.scrollTo({top:0,behavior:"smooth"})});
+ let max=Math.max(...a.hours);$("chartSub").textContent=a.name+" — hours of light per day (sample pattern)";
+ $("chart").innerHTML=a.hours.map((h,i)=>`<div class="bar" style="height:${h/max*100}%"><b>${h}h</b><span>${["Fri","Sat","Sun","Mon","Tue","Wed","Thu"][i]}</span></div>`).join("");
+ let feed=reports.slice(-5).reverse();
+ $("feed").innerHTML=feed.length?feed.map(r=>`<div>${r.on?"💡":"🌑"} <b>${r.area}</b> — Light ${r.on?"ON":"OFF"}<br><small>${new Date(r.t).toLocaleString()}</small></div>`).join("")
+ :`<div>Sample feed: GRA light ON • Challenge light OFF • Tanke light ON<br><small>Labelled sample data — your first report will appear here.</small></div>`;
+}
+function report(on){reports.push({area:sel.value,on,t:Date.now()});localStorage.setItem("nepaReports",JSON.stringify(reports));
+$("status").textContent="✅ Report saved for "+sel.value+" — forecast updated. Thank you!";render()}
+$("btnOn").onclick=()=>report(true);$("btnOff").onclick=()=>report(false);sel.onchange=render;render();
+</script></body></html>

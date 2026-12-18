@@ -4,72 +4,205 @@
 <title>NEPA Prophet — Stop guessing. Start planning.</title>
 <meta name="description" content="Community-reported electricity status, reliability and plain-language light forecasts for Ilorin areas. Community-reported estimate, not official outage information.">
 <style>
-:root{--navy:#071426;--navy2:#0b1f3a;--card:#0e2547;--line:#1d3a63;--ink:#eef4ff;--mut:#a9bedd;--amber:#ffb627;--teal:#2dd4bf;--red:#fb7185;--grey:#94a3b8}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 480px at 85% -10%,#123a6e 0,transparent 60%),linear-gradient(180deg,var(--navy),#050e1d 70%);color:var(--ink);min-height:100vh}
-.wrap{max-width:980px;margin:auto;padding:16px 16px 96px}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0 4px}
-.logo{font-size:24px;font-weight:900;letter-spacing:-.02em}.logo b{color:var(--amber)}.logo span{color:var(--teal)}
-.pill{border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12px;color:var(--mut);white-space:nowrap}
-.hero{padding:26px 0 14px}.hero h1{font-size:clamp(34px,8vw,58px);line-height:1.02;margin:0 0 10px;letter-spacing:-.03em}
-.hero h1 em{color:var(--amber);font-style:normal}.hero p{color:var(--mut);font-size:17px;line-height:1.55;margin:0;max-width:640px}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(5,14,29,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:8px;z-index:20}
-nav.tabs button{flex:1;max-width:190px;background:transparent;color:var(--mut);border:0;border-radius:12px;padding:12px 6px;font-size:14px;font-weight:700;cursor:pointer;min-height:48px}
-nav.tabs button.active{background:var(--navy2);color:var(--amber)}
-.card{background:linear-gradient(165deg,var(--card),#0a1c38);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 18px 44px rgba(0,0,0,.35)}
-h2{font-size:24px;margin:22px 0 6px;letter-spacing:-.02em}h3{margin:0 0 8px;font-size:18px}
-.mut{color:var(--mut);line-height:1.6}.small{font-size:13px}
-input[type=search],select{width:100%;padding:15px;border-radius:14px;background:#061426;color:var(--ink);border:1px solid var(--line);font-size:16px;margin:8px 0 12px}
-label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:800}
-.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:12px}
-.area{text-align:left;width:100%;background:linear-gradient(165deg,var(--card),#0a1c38);border:1px solid var(--line);border-radius:18px;padding:16px;color:var(--ink);cursor:pointer;font:inherit}
-.area:hover{border-color:var(--teal)}.area .nm{font-size:19px;font-weight:850}
-.dot{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:middle}
-.g{background:#34d399;box-shadow:0 0 14px #34d399}.r{background:var(--red);box-shadow:0 0 12px rgba(251,113,133,.7)}.gr{background:var(--grey)}
-.badge{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;border:1px solid var(--line);color:var(--mut);margin:3px 4px 0 0}
-.badge.good{color:#052e22;background:#34d399;border-color:#34d399}.badge.fair{color:#3a2600;background:var(--amber);border-color:var(--amber)}
-.badge.poor{color:#fff;background:#be123c;border-color:#be123c}.badge.sample{color:var(--amber);border-color:#7a5a12;background:rgba(255,182,39,.09)}
-.badge.conf{color:var(--teal)}
-.bigbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.bigbtn{border:0;border-radius:20px;padding:30px 10px;font-size:21px;font-weight:900;cursor:pointer;min-height:104px}
-.bigbtn.on{background:linear-gradient(160deg,#ffd166,var(--amber));color:#2b1a00}
-.bigbtn.off{background:#13294d;color:var(--ink);border:1px solid var(--line)}
+:root{
+ --bg:#070f1c; --bg2:#0a1626; --panel:#0c1a2e; --panel2:#0e2038;
+ --line:#1e3350; --line2:#2a4568;
+ --cream:#f4ecdc; --ink:#eef1f6; --mut:#9db1c9; --mut2:#71879f;
+ --amber:#f5a623; --amber2:#ffc95c; --amber-ink:#2a1a00;
+ --teal:#2ec4a6; --green:#3ecf8e; --red:#ff6b5e; --grey:#7d8fa6;
+ --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+ --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);min-height:100vh;
+ background:
+  radial-gradient(720px 340px at 82% -120px,rgba(245,166,35,.14),transparent 65%),
+  linear-gradient(rgba(120,160,210,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(120,160,210,.045) 1px,transparent 1px),
+  linear-gradient(180deg,var(--bg2),var(--bg) 420px);
+ background-size:auto,44px 44px,44px 44px,auto;}
+::selection{background:var(--amber);color:var(--amber-ink)}
+.wrap{max-width:1020px;margin:auto;padding:0 20px 118px}
+/* ---------- masthead ---------- */
+header{border-bottom:1px solid var(--line);padding:18px 0 14px}
+.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:42px;height:42px;flex:none;border:1px solid var(--line2);border-radius:10px;
+ display:grid;place-items:center;background:var(--panel)}
+.mark svg{display:block}
+.logo{font-family:var(--serif);font-size:27px;font-weight:700;letter-spacing:.01em;line-height:1;color:var(--cream)}
+.logo b{color:var(--amber);font-weight:700}
+.logo-sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut2);margin-top:5px}
+.pill{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);
+ border:1px solid var(--line);border-radius:999px;padding:7px 12px;white-space:nowrap;background:rgba(12,26,46,.6)}
+.pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;
+ box-shadow:0 0 0 3px rgba(62,207,142,.18);vertical-align:1px}
+/* ---------- hero ---------- */
+.hero{padding:40px 0 8px;position:relative}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--amber);
+ display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.kicker::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line2),transparent)}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,8.4vw,68px);line-height:1.02;
+ letter-spacing:-.01em;margin:0 0 16px;color:var(--cream);max-width:15ch}
+.hero h1 em{font-style:italic;color:var(--amber2)}
+.hero p{color:var(--mut);font-size:16.5px;line-height:1.65;margin:0;max-width:600px}
+.hero p b{color:var(--ink)}
+/* ---------- section heads ---------- */
+h2{font-family:var(--serif);font-size:27px;font-weight:600;color:var(--cream);
+ margin:38px 0 6px;letter-spacing:.005em;display:flex;align-items:baseline;gap:12px}
+h2 .no{font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:.1em}
+h3{font-size:16.5px;font-weight:700;margin:0 0 8px;color:var(--ink);letter-spacing:.005em}
+.mut{color:var(--mut);line-height:1.65}.small{font-size:13px}
+/* ---------- cards ---------- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+ padding:22px;margin:16px 0;box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 14px 34px rgba(0,0,0,.28)}
+.card>h3:first-child{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--cream)}
+.note{border:1px solid #4a3812;border-left:3px solid var(--amber);background:rgba(245,166,35,.07);
+ padding:15px 18px;border-radius:4px 12px 12px 4px;line-height:1.65;color:#f3dfae;margin:20px 0;font-size:14.5px}
+.note b{color:var(--amber2)}
+.honest{font-size:12.5px;color:var(--mut2);line-height:1.6;margin-top:10px}
+/* ---------- forms ---------- */
+label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+ color:var(--mut);font-weight:600;margin:18px 0 8px}
+input[type=search],select{width:100%;padding:15px 16px;border-radius:12px;background:#081426;color:var(--ink);
+ border:1px solid var(--line2);font-size:16px;font-family:var(--sans);appearance:none;-webkit-appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23f5a623' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 16px center;padding-right:44px}
+input[type=search]::placeholder{color:var(--mut2)}
+input[type=search]:focus,select:focus{border-color:var(--amber);outline:none;box-shadow:0 0 0 3px rgba(245,166,35,.16)}
+/* ---------- live board ---------- */
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:12px;margin-top:14px}
+.area{position:relative;text-align:left;width:100%;background:var(--panel);border:1px solid var(--line);
+ border-radius:16px;padding:18px 18px 16px;color:var(--ink);cursor:pointer;font:inherit;
+ transition:border-color .15s,transform .15s,background .15s;overflow:hidden}
+.area::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--grey)}
+.area.is-on::before{background:var(--amber)}
+.area.is-off::before{background:var(--red)}
+.area:hover{border-color:var(--line2);background:var(--panel2)}
+.area:active{transform:scale(.99)}
+.area-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.area .nm{font-family:var(--serif);font-size:23px;font-weight:600;color:var(--cream);line-height:1.1}
+.area .go{color:var(--mut2);flex:none;margin-top:4px}
+.area:hover .go{color:var(--amber)}
+.statusline{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:15px}
+.statusline b{font-weight:700}
+.statusline .when{color:var(--mut2);font-size:13px}
+.lamp{width:11px;height:11px;border-radius:50%;flex:none}
+.lamp.g{background:var(--amber2);box-shadow:0 0 10px rgba(255,201,92,.85),0 0 0 4px rgba(245,166,35,.16)}
+.lamp.r{background:transparent;border:2px solid var(--red);width:9px;height:9px}
+.lamp.gr{background:var(--grey);opacity:.55}
+.dot{margin-right:9px;width:11px;height:11px;border-radius:50%;display:inline-block;vertical-align:-1px}
+.dot.g{background:var(--amber2);box-shadow:0 0 10px rgba(255,201,92,.85)}
+.dot.r{background:transparent;border:2px solid var(--red);width:9px;height:9px}
+.dot.gr{background:var(--grey);opacity:.55}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 10px;
+ font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.04em;
+ border:1px solid var(--line2);color:var(--mut);margin:10px 6px 0 0}
+.badge.good{color:#0a2e1f;background:var(--green);border-color:var(--green)}
+.badge.fair{color:var(--amber-ink);background:var(--amber);border-color:var(--amber)}
+.badge.poor{color:#fff;background:#c0392b;border-color:#c0392b}
+.badge.sample{color:var(--amber2);border-color:#5c4514;background:rgba(245,166,35,.08);
+ text-transform:uppercase;letter-spacing:.12em;font-size:10px}
+.badge.conf{color:var(--teal);border-color:#17584c;background:rgba(46,196,166,.07)}
+/* ---------- report ---------- */
+.bigbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.bigbtn{border-radius:16px;padding:26px 12px 22px;font-family:var(--sans);font-size:20px;font-weight:800;
+ cursor:pointer;min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+ transition:transform .12s,filter .12s}
+.bigbtn small{font-size:12.5px;font-weight:600;opacity:.75;letter-spacing:.02em}
+.bigbtn.on{background:var(--amber);color:var(--amber-ink);border:1px solid var(--amber);
+ box-shadow:0 10px 28px rgba(245,166,35,.22)}
+.bigbtn.on:hover{filter:brightness(1.06)}
+.bigbtn.off{background:#0a1830;color:var(--ink);border:1px solid var(--line2)}
+.bigbtn.off:hover{border-color:var(--red)}
 .bigbtn:active{transform:scale(.98)}
-.btn{background:var(--amber);color:#2b1a00;border:0;border-radius:14px;padding:14px 18px;font-weight:850;font-size:16px;cursor:pointer;min-height:50px}
-.btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}
-.btn.smallbtn{padding:10px 14px;min-height:44px;font-size:14px}
-.note{border-left:4px solid var(--amber);background:rgba(255,182,39,.08);padding:13px 16px;border-radius:0 14px 14px 0;line-height:1.6;color:#fde9bd;margin:14px 0}
-.honest{font-size:13px;color:var(--mut);line-height:1.55;margin-top:10px}
-.forecast{font-size:clamp(27px,6vw,40px);font-weight:900;line-height:1.12;letter-spacing:-.02em;margin:8px 0}
-.meter{height:12px;background:#061426;border-radius:99px;overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--amber))}
-.strip{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;margin:10px 0 4px}
-.strip i{display:block;height:30px;border-radius:4px;background:#162c4f}
-.strip i.hi{background:var(--amber)}.strip i.mid{background:#0f766e}.strip i.lo{background:#27436e}
-.stripLbl{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
-.feed div{padding:11px 0;border-bottom:1px solid var(--line);line-height:1.5}.feed div:last-child{border:0}
-table{width:100%;border-collapse:collapse}td,th{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--teal)}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.vs{grid-template-columns:1fr}.bigbtns{grid-template-columns:1fr 1fr}}
-.rankrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.btn{background:var(--amber);color:var(--amber-ink);border:1px solid var(--amber);border-radius:12px;
+ padding:14px 20px;font-weight:800;font-size:15.5px;cursor:pointer;min-height:52px;font-family:var(--sans);
+ display:inline-flex;align-items:center;gap:9px;transition:filter .12s,transform .12s}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--amber);color:var(--amber2);filter:none}
+.btn.smallbtn{padding:10px 15px;min-height:46px;font-size:14px}
+/* ---------- forecast ---------- */
+.forecast{font-family:var(--serif);font-size:clamp(30px,6.4vw,44px);font-weight:600;
+ line-height:1.14;color:var(--cream);margin:4px 0 10px;max-width:16ch}
+.tip{font-size:16.5px;color:var(--mut);line-height:1.6;margin:0}
+.meter{height:8px;background:#081426;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:16px 0 8px}
+.meter i{display:block;height:100%;background:var(--amber);border-radius:99px}
+/* ---------- heat strip ---------- */
+.strip{display:grid;grid-template-columns:repeat(24,1fr);gap:2.5px;margin:14px 0 6px}
+.strip i{display:block;height:34px;border-radius:3px;background:#122540;border:1px solid rgba(255,255,255,.03)}
+.strip i.hi{background:var(--amber)}
+.strip i.mid{background:#8a6420}
+.strip i.lo{background:#1d3a5f}
+.stripLbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;
+ color:var(--mut2);letter-spacing:.06em}
+/* ---------- lists / tables ---------- */
+.feed div{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.55;font-size:14.5px}
+.feed div:last-child{border:0;padding-bottom:2px}
+.feed .st-on{color:var(--amber2);font-weight:700}
+.feed .st-off{color:var(--red);font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+td,th{padding:11px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14.5px}
+tr:last-child td,tr:last-child th{border-bottom:0}
+th{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.16em;color:var(--mut2);font-weight:600;width:42%}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.rankrow{display:flex;justify-content:space-between;gap:12px;align-items:center;
+ padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.rankrow:last-child{border-bottom:0;padding-bottom:2px}
+.rankrow .rk{font-family:var(--mono);font-size:12px;color:var(--amber);margin-right:10px}
+.rankrow .rnm{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--cream)}
 .hidden{display:none!important}
-.banner{background:#3b0a1e;border:1px solid #9f1239;color:#fecdd3;border-radius:14px;padding:13px 16px;line-height:1.55;margin:12px 0}
-.ok{background:#06302a;border:1px solid #0f766e;color:#99f6e4;border-radius:14px;padding:13px 16px;line-height:1.55;margin:12px 0}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.stepnum{width:34px;height:34px;border-radius:50%;background:var(--amber);color:#2b1a00;font-weight:900;display:grid;place-items:center;margin-bottom:10px}
-footer{color:var(--mut);font-size:13px;line-height:1.7;padding:26px 0 8px}
-a{color:var(--teal)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-@media(max-width:400px){.wrap{padding:12px 12px 96px}.bigbtn{font-size:18px;padding:24px 6px}.pill{display:none}}
+.banner{background:#2c0f14;border:1px solid #7c2430;color:#ffc9c2;border-radius:12px;
+ padding:14px 17px;line-height:1.6;margin:16px 0;font-size:14.5px}
+.ok{background:#0a2a22;border:1px solid #17584c;color:#b9ecdd;border-radius:12px;
+ padding:14px 17px;line-height:1.6;margin:16px 0;font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.stepnum{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--amber);line-height:1;margin-bottom:12px}
+footer{border-top:1px solid var(--line);color:var(--mut2);font-size:12.5px;line-height:1.75;
+ padding:24px 0 10px;margin-top:44px}
+footer b{color:var(--mut)}
+a{color:var(--teal)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+/* ---------- bottom nav ---------- */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;
+ background:rgba(7,15,28,.96);border-top:1px solid var(--line);
+ display:flex;justify-content:center;padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs button{flex:1;max-width:200px;background:transparent;color:var(--mut);border:0;border-radius:12px;
+ padding:9px 4px 7px;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.03em;
+ cursor:pointer;min-height:54px;display:flex;flex-direction:column;align-items:center;gap:4px;
+ transition:color .12s,background .12s}
+nav.tabs button svg{opacity:.75}
+nav.tabs button:hover{color:var(--ink)}
+nav.tabs button.active{color:var(--amber2);background:rgba(245,166,35,.09)}
+nav.tabs button.active svg{opacity:1}
+/* ---------- skeleton / loading ---------- */
+.skel{border-radius:10px;background:linear-gradient(100deg,#0e2038 40%,#16304f 50%,#0e2038 60%);
+ background-size:200% 100%;animation:sh 1.4s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+@media(max-width:430px){
+ .wrap{padding:0 15px 112px}.pill{display:none}
+ .hero{padding-top:30px}.card{padding:18px}
+ .bigbtn{font-size:18px;min-height:118px;padding:20px 8px}
+ .areas{grid-template-columns:1fr}
+ .strip i{height:28px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body><div class="wrap">
-<header><div class="logo">NEPA <b>Prophet</b> <span>⚡</span></div><div class="pill">Ilorin • Africa/Lagos (WAT)</div></header>
+<header><div class="mast"><div class="brand"><div class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22L19 10h-6.5L13 2z" fill="#f5a623"/></svg></div><div><div class="logo">NEPA <b>Prophet</b></div><div class="logo-sub">Ilorin light board</div></div></div><div class="pill"><i></i>Africa/Lagos · WAT</div></div></header>
 <div id="errBox" class="banner hidden" role="alert"></div>
-<main id="app" aria-live="polite"><div class="card"><h3>Loading Ilorin light board…</h3><p class="mut">One moment. If this stays here, check your data and reload the page.</p></div></main>
+<main id="app" aria-live="polite"><div class="hero"><div class="kicker">Ilorin · Kwara State</div><div class="skel" style="height:52px;max-width:420px"></div><div class="skel" style="height:18px;max-width:520px;margin-top:18px"></div><div class="skel" style="height:18px;max-width:380px;margin-top:9px"></div></div><div class="areas"><div class="skel" style="height:128px"></div><div class="skel" style="height:128px"></div><div class="skel" style="height:128px"></div><div class="skel" style="height:128px"></div></div><p class="honest" style="margin-top:16px">Loading Ilorin light board… If this stays here, check your data and reload the page.</p></main>
 <footer>NEPA Prophet — community-reported estimate, not official outage information. Areas are approximate: power cuts follow feeders and transformers, not neighbourhood names, so your street can differ from the next street.<br>
 Reference/support build prepared for David with an AI coding agent (Muse). The registered Kwara hackathon participant builds his own prototype on site; check the official rules or ask a mentor for scoring and tool details. Per the organisers' setup guide, participant AI credits cover Cline/OpenRouter use at the hackathon.</footer>
 </div>
 <nav class="tabs" aria-label="Main">
-<button data-nav="home" class="active">🏠 Live Board</button>
-<button data-nav="report">⚡ Report</button>
-<button data-nav="compare">⚖️ Compare</button>
-<button data-nav="about">ℹ️ About</button>
+<button data-nav="home" class="active"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>Live Board</button>
+<button data-nav="report"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5L5 13.5h5.5L9.5 21.5L19 10h-5.5L13 2.5z"/></svg>Report</button>
+<button data-nav="compare"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M16 4v16"/><path d="M8 7H4.5M8 12H4.5M8 17H4.5M16 7h3.5M16 12h3.5M16 17h3.5"/></svg>Compare</button>
+<button data-nav="about"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg>About</button>
 </nav>
 <script>
 "use strict";
@@ -334,7 +467,7 @@ function stripHTML(pattern){return '<div class="strip" role="img" aria-label="Ho
  +'<p class="honest">Each block is one hour of the day (Africa/Lagos time). Amber = light on most days at that hour.</p>';}
 function recentHTML(areaId,limit){const rs=areaReports(allReports(),areaId).slice(-limit).reverse();
  if(!rs.length)return'<p class="mut">No reports yet for this area. Be the first to report.</p>';
- return '<div class="feed">'+rs.map(r=>"<div>"+(r.status==="on"?"💡 <b>Light On</b>":"🌑 <b>Light Off</b>")
+ return '<div class="feed">'+rs.map(r=>"<div>"+(r.status==="on"?'<span class="st-on">Light On</span>':'<span class="st-off">Light Off</span>')
   +" — "+esc(areaName(r.area_id))+"<br><span class='small mut'>"+agoText(Date.parse(r.created_at),NOW())
   +" • "+new Date(Date.parse(r.created_at)).toLocaleString("en-NG",{timeZone:"Africa/Lagos"})
   +" WAT</span>"+(r.is_sample?' <span class="badge sample">Sample data</span>':"")+"</div>").join("")+"</div>";}
@@ -344,10 +477,12 @@ function renderHome(){
  const cards=list.map(a=>{const st=currentStatus(allReports(),a.id,now);
   const rel=reliability(allReports(),a.id,now,7);const sv=statusView(st);
   const w=windowStats(allReports(),a.id,now,7);
-  return '<button class="area" data-detail="'+a.id+'"><span class="dot '+sv.dot+'"></span><span class="nm">'+a.name+"</span>"
-   +'<div style="margin-top:6px"><b>'+sv.text+"</b> <span class='mut small'>• last reported "
-   +(st.lastAt?agoText(st.lastAt,now):"never")+"</span></div>"
-   +"<div>"+relBadge(rel)+sampleBadge(w.hasSample)+"</div></button>";}).join("");
+  return '<button class="area '+(st.status==="on"?"is-on":st.status==="off"?"is-off":"")+'" data-detail="'+a.id+'">'
+   +'<span class="area-top"><span class="nm">'+a.name+'</span>'
+   +'<svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></span>'
+   +'<span class="statusline"><span class="lamp '+sv.dot+'"></span><b>'+sv.text+'</b>'
+   +'<span class="when">last reported '+(st.lastAt?agoText(st.lastAt,now):"never")+"</span></span>"
+   +"<span>"+relBadge(rel)+sampleBadge(w.hasSample)+"</span></button>";}).join("");
  /* Govern angle: worst areas this week (last 7 days), ranked worst first,
     sample-labelled with confidence — a view a DisCo / state team could use
     to see where community-reported supply looks weakest. */
@@ -355,16 +490,16 @@ function renderHome(){
    return{a,rel:f.reliability,confidence:f.confidence,basedOn:f.basedOn,hasSample:f.hasSample};})
   .filter(x=>x.rel&&x.rel.pct!==null).sort((x,y)=>x.rel.pct-y.rel.pct).slice(0,5);
  $("#app").innerHTML=
-  '<section class="hero"><h1>Stop guessing. <em>Start planning.</em></h1>'
+  '<section class="hero"><div class="kicker">Ilorin · Kwara State</div><h1>Stop guessing. <em>Start planning.</em></h1>'
   +'<p>Residents of Ilorin report Light On or Light Off. NEPA Prophet turns those reports into live status, reliability and a plain-language forecast — so you can plan charging, pumping water and work.</p></section>'
   +'<div class="note"><b>Honest data note:</b> starter figures are clearly labelled <b>Sample data</b> and are never presented as real statistics. Your own reports replace the picture as they come in. '+HONEST+"</div>"
   +'<label for="search">Search your area</label><input type="search" id="search" placeholder="e.g. Tanke, GRA, Basin…" value="'+esc(searchText)+'">'
-  +'<h2>Live Board</h2><p class="mut small">Status from community reports in Africa/Lagos time. Tap an area for its forecast.</p>'
+  +'<h2><span class="no">01</span>Live Board</h2><p class="mut small">Status from community reports in Africa/Lagos time. Tap an area for its forecast.</p>'
   +(list.length?'<div class="areas">'+cards+"</div>"
     :'<div class="card"><h3>No area matches “'+esc(searchText)+'”</h3><p class="mut">Try another spelling, or pick from: '+AREAS.map(a=>a.name).join(", ")+".</p></div>")
-  +'<div class="card"><h3>🏛️ Worst areas this week</h3>'
+  +'<div class="card"><h3>Worst areas this week</h3>'
   +'<p class="mut small">Ranked by lowest community-reported reliability over the last 7 days. A distribution company or state team could use a view like this to see where supply looks weakest and where to ask harder questions. '+HONEST+"</p>"
-  +worst.map((x,i)=>'<div class="rankrow"><span><b>'+(i+1)+". "+x.a.name+"</b> "+sampleBadge(x.hasSample)
+  +worst.map((x,i)=>'<div class="rankrow"><span><span class="rk">'+String(i+1).padStart(2,"0")+'</span><span class="rnm">'+x.a.name+"</span> "+sampleBadge(x.hasSample)
     +'<br><span class="small mut">'+esc(x.basedOn||"")+" • Confidence: "+esc(x.confidence||"—")+"</span></span>"
     +relBadge(x.rel)+"</div>").join("")
   +"</div>"
@@ -376,13 +511,13 @@ function renderHome(){
  bindCommon();
 }
 function renderReport(){
- $("#app").innerHTML='<section class="hero"><h1>Report <em>light</em></h1>'
+ $("#app").innerHTML='<section class="hero"><div class="kicker">One tap · No login</div><h1>Report <em>light</em></h1>'
   +'<p>One tap helps your whole street plan. No account, no login, no personal data — just your area and the time.</p></section>'
   +(lastConfirm?'<div class="ok" role="status">'+esc(lastConfirm)+"</div>":"")
   +'<div class="card"><label for="reportArea">Your area</label>'
   +'<select id="reportArea">'+AREAS.map(a=>'<option value="'+a.id+'"'+(a.id===reportArea?" selected":"")+">"+a.name+"</option>").join("")+"</select>"
-  +'<div class="bigbtns"><button class="bigbtn on" id="btnOn">💡<br>Light On</button>'
-  +'<button class="bigbtn off" id="btnOff">🌑<br>Light Off</button></div>'
+  +'<div class="bigbtns"><button class="bigbtn on" id="btnOn"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.3 2.2h4.6c.2-.9.6-1.6 1.3-2.2A6 6 0 0 0 12 3z"/></svg>Light On<small>We get light now</small></button>'
+  +'<button class="bigbtn off" id="btnOff"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>Light Off<small>Dem don take light</small></button></div>'
   +'<p class="honest">'+HONEST+" Areas are approximate — power follows feeders and transformers, not neighbourhood names.</p>"
   +'<p class="honest">Fair-use guard: one report per area from this device every 10 minutes, so one phone cannot flood the board.</p></div>'
   +'<div class="card"><h3>Recent reports — '+esc(areaName(reportArea))+"</h3>"+recentHTML(reportArea,5)+"</div>";
@@ -401,7 +536,7 @@ function submitReport(status){
   area_id:reportArea,status,created_at:new Date(now).toISOString(),
   device_id:deviceId,is_sample:false});
  lsSet("nepaUserReportsV2",userReports);
- lastConfirm="✅ Thank you! Light "+(status==="on"?"On":"Off")+" reported for "+areaName(reportArea)
+ lastConfirm="Thank you! Light "+(status==="on"?"On":"Off")+" reported for "+areaName(reportArea)
   +". The Live Board and forecast have updated.";
  detailArea=reportArea;view="detail";syncTabs();render();
 }
@@ -412,7 +547,7 @@ function renderDetail(){
  let forecastCard;
  if(f.kind==="none"){forecastCard='<div class="forecast">'+esc(f.headline)+"</div>";}
  else{forecastCard='<div class="forecast">'+esc(f.headline)+"</div>"
-  +'<p class="mut" style="font-size:17px">'+esc(f.tip||"")+"</p>"
+  +'<p class="tip">'+esc(f.tip||"")+"</p>"
   +"<div>"+relBadge(f.reliability)
   +'<span class="badge conf">Confidence: '+esc(f.confidence)+(f.confidence==="Low"?" • Early estimate":"")+"</span>"
   +sampleBadge(f.hasSample)+"</div>"
@@ -422,13 +557,13 @@ function renderDetail(){
   +(f.reliability&&f.reliability.pct!==null
     ?'<div class="meter"><i style="width:'+f.reliability.pct+'%"></i></div><p class="mut small">Reliability: estimated share of hours with light over the last 7 days.</p>':"");}
  $("#app").innerHTML='<button class="btn ghost smallbtn" data-navto="home">← Live Board</button>'
-  +'<section class="hero"><h1>'+esc(a.name)+'</h1><p><span class="dot '+sv.dot+'"></span><b>'+sv.text+"</b>"
+  +'<section class="hero"><div class="kicker">Area forecast</div><h1>'+esc(a.name)+'</h1><p><span class="dot '+sv.dot+'"></span><b>'+sv.text+"</b>"
   +' <span class="mut">• last reported '+(st.lastAt?agoText(st.lastAt,now):"never")+"</span></p></section>"
   +'<div class="card"><label>Forecast</label>'+forecastCard
   +'<p class="honest">'+HONEST+"</p></div>"
   +'<div class="card"><h3>7-day pattern by hour</h3>'+stripHTML(f.pattern)+sampleBadge(f.hasSample)+"</div>"
   +'<div class="card"><h3>Recent reports</h3>'+recentHTML(a.id,6)+"</div>"
-  +'<button class="btn" id="detailReport">⚡ Report light in '+esc(a.name)+"</button>"
+  +'<button class="btn" id="detailReport">Report light in '+esc(a.name)+"</button>"
   +'<p class="honest">Areas are approximate: power cuts follow feeders and transformers rather than neighbourhood names, so one street can have light while the next does not.</p>';
  $("#detailReport").addEventListener("click",()=>{reportArea=a.id;lastConfirm="";view="report";syncTabs();render();});
  bindCommon();
@@ -454,16 +589,16 @@ function renderCompare(){
  const opts=sel=>AREAS.map(a=>'<option value="'+a.id+'"'+(a.id===sel?" selected":"")+">"+a.name+"</option>").join("");
  const verdict=compareVerdict(areaName(compareA),compareStats(allReports(),compareA,now),
   areaName(compareB),compareStats(allReports(),compareB,now));
- $("#app").innerHTML='<section class="hero"><h1>Compare <em>areas</em></h1>'
+ $("#app").innerHTML='<section class="hero"><div class="kicker">Before you move</div><h1>Compare <em>areas</em></h1>'
   +'<p>Moving? Check the light first. Reliability uses the longest available window, up to 30 days, in Africa/Lagos time.</p></section>'
   +'<div class="note">Community-reported estimate, not official. Power can differ street by street because of transformers, so also ask residents before you decide.</div>'
   +'<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">'
   +"<h3 style='margin:0'>Ranked by reliability</h3>"
   +'<button class="btn ghost smallbtn" id="rankToggle">'+(rankWorstFirst?"Show best first":"Show worst first")+"</button></div>"
-  +ranked.map((x,i)=>'<div class="rankrow"><span><b>'+(i+1)+". "+x.a.name+"</b> "+sampleBadge(x.s.hasSample)
+  +ranked.map((x,i)=>'<div class="rankrow"><span><span class="rk">'+String(i+1).padStart(2,"0")+'</span><span class="rnm">'+x.a.name+"</span> "+sampleBadge(x.s.hasSample)
     +'<br><span class="small mut">Confidence: '+esc(x.s.confidence)+" • "+esc(x.s.basedOn)+"</span></span>"
     +relBadge(x.s.reliability)+"</div>").join("")+"</div>"
-  +'<h2>Pick any two areas</h2><div class="vs">'
+  +'<h2><span class="no">02</span>Pick any two areas</h2><div class="vs">'
   +'<div><label for="cmpA">First area</label><select id="cmpA">'+opts(compareA)+"</select></div>"
   +'<div><label for="cmpB">Second area</label><select id="cmpB">'+opts(compareB)+"</select></div></div>"
   +'<div class="vs">'+compareCard(compareA)+compareCard(compareB)+"</div>"
@@ -475,9 +610,9 @@ function renderCompare(){
  bindCommon();
 }
 function renderAbout(){
- $("#app").innerHTML='<section class="hero"><h1>About <em>NEPA Prophet</em></h1>'
+ $("#app").innerHTML='<section class="hero"><div class="kicker">How it works</div><h1>About <em>NEPA Prophet</em></h1>'
   +'<p>Built for Ilorin residents, students, traders and small businesses on low-end Android phones with weak data. No account. No login. Big tap targets. Plain English.</p></section>'
-  +'<h2>How it works</h2><div class="steps">'
+  +'<h2><span class="no">01</span>How it works</h2><div class="steps">'
   +'<div class="card" style="margin:0"><div class="stepnum">1</div><h3>Report</h3><p class="mut">Tap Light On or Light Off for your area. We save only the area, status, time (UTC) and an anonymous random device id — never personal data.</p></div>'
   +'<div class="card" style="margin:0"><div class="stepnum">2</div><h3>We learn the pattern</h3><p class="mut">Reports are grouped by area and hour of day in Africa/Lagos time (WAT). Reliability is the estimated share of hours with light over the last 7 days.</p></div>'
   +'<div class="card" style="margin:0"><div class="stepnum">3</div><h3>You plan</h3><p class="mut">You get a plain forecast like “Light likely 18:00-22:00” with a tip — charge now, or plan for a power bank tonight. Confidence and report counts are always shown.</p></div></div>'

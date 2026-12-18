@@ -5,196 +5,212 @@
 <meta name="description" content="Community-reported electricity status, reliability and plain-language light forecasts for Ilorin areas. Community-reported estimate, not official outage information.">
 <style>
 :root{
- --bg:#070f1c; --bg2:#0a1626; --panel:#0c1a2e; --panel2:#0e2038;
- --line:#1e3350; --line2:#2a4568;
- --cream:#f4ecdc; --ink:#eef1f6; --mut:#9db1c9; --mut2:#71879f;
- --amber:#f5a623; --amber2:#ffc95c; --amber-ink:#2a1a00;
- --teal:#2ec4a6; --green:#3ecf8e; --red:#ff6b5e; --grey:#7d8fa6;
+ --bg:#081120; --bg2:#0a1729; --panel:#0d1d33; --panel2:#10233c;
+ --line:#20354f; --line2:#2e4a6b;
+ --cream:#f2ead8; --paper:#f4edd9; --paper-ink:#1c2733; --paper-mut:#5d6a72;
+ --ink:#edf1f6; --mut:#a3b4c8; --mut2:#7489a3;
+ --amber:#f0a51f; --amber2:#ffc95c; --amber-ink:#2a1a00;
+ --teal:#35b99a; --green:#45c98a; --red:#ff7264; --grey:#8296ad;
  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--sans);color:var(--ink);min-height:100vh;
- background:
-  radial-gradient(720px 340px at 82% -120px,rgba(245,166,35,.14),transparent 65%),
-  linear-gradient(rgba(120,160,210,.045) 1px,transparent 1px),
-  linear-gradient(90deg,rgba(120,160,210,.045) 1px,transparent 1px),
-  linear-gradient(180deg,var(--bg2),var(--bg) 420px);
- background-size:auto,44px 44px,44px 44px,auto;}
+body{margin:0;font-family:var(--sans);color:var(--ink);min-height:100vh;background:var(--bg);font-size:15.5px}
 ::selection{background:var(--amber);color:var(--amber-ink)}
-.wrap{max-width:1020px;margin:auto;padding:0 20px 118px}
-/* ---------- masthead ---------- */
-header{border-bottom:1px solid var(--line);padding:18px 0 14px}
-.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
-.brand{display:flex;align-items:center;gap:12px}
-.mark{width:42px;height:42px;flex:none;border:1px solid var(--line2);border-radius:10px;
- display:grid;place-items:center;background:var(--panel)}
-.mark svg{display:block}
-.logo{font-family:var(--serif);font-size:27px;font-weight:700;letter-spacing:.01em;line-height:1;color:var(--cream)}
-.logo b{color:var(--amber);font-weight:700}
-.logo-sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut2);margin-top:5px}
-.pill{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);
- border:1px solid var(--line);border-radius:999px;padding:7px 12px;white-space:nowrap;background:rgba(12,26,46,.6)}
-.pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;
- box-shadow:0 0 0 3px rgba(62,207,142,.18);vertical-align:1px}
-/* ---------- hero ---------- */
-.hero{padding:40px 0 8px;position:relative}
-.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--amber);
- display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.kicker::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line2),transparent)}
-.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,8.4vw,68px);line-height:1.02;
- letter-spacing:-.01em;margin:0 0 16px;color:var(--cream);max-width:15ch}
-.hero h1 em{font-style:italic;color:var(--amber2)}
-.hero p{color:var(--mut);font-size:16.5px;line-height:1.65;margin:0;max-width:600px}
-.hero p b{color:var(--ink)}
-/* ---------- section heads ---------- */
-h2{font-family:var(--serif);font-size:27px;font-weight:600;color:var(--cream);
- margin:38px 0 6px;letter-spacing:.005em;display:flex;align-items:baseline;gap:12px}
-h2 .no{font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:.1em}
-h3{font-size:16.5px;font-weight:700;margin:0 0 8px;color:var(--ink);letter-spacing:.005em}
-.mut{color:var(--mut);line-height:1.65}.small{font-size:13px}
-/* ---------- cards ---------- */
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;
- padding:22px;margin:16px 0;box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 14px 34px rgba(0,0,0,.28)}
-.card>h3:first-child{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--cream)}
-.note{border:1px solid #4a3812;border-left:3px solid var(--amber);background:rgba(245,166,35,.07);
- padding:15px 18px;border-radius:4px 12px 12px 4px;line-height:1.65;color:#f3dfae;margin:20px 0;font-size:14.5px}
+.wrap{max-width:960px;margin:auto;padding:0 18px 110px}
+/* masthead: newspaper nameplate with dateline */
+header{padding:16px 0 0;border-bottom:3px double var(--line2)}
+.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:38px;height:38px;flex:none;border:1.5px solid var(--amber);border-radius:3px;
+ display:grid;place-items:center;background:transparent}
+.logo{font-family:var(--serif);font-size:25px;font-weight:700;line-height:1;color:var(--cream)}
+.logo b{color:var(--amber)}
+.logo-sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut2);margin-top:4px}
+.dateline{font-family:var(--mono);font-size:11px;color:var(--mut);text-align:right;line-height:1.7;white-space:nowrap}
+.dateline b{color:var(--amber2);font-weight:600}
+/* page head: plain, varies by screen, no hero formula */
+.pagehead{padding:24px 0 2px}
+.pagehead h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,7vw,44px);line-height:1.08;
+ margin:0 0 10px;color:var(--cream)}
+.pagehead h1 em{font-style:italic;color:var(--amber2)}
+.pagehead p{color:var(--mut);line-height:1.6;margin:0;max-width:620px}
+.tagline{font-family:var(--serif);font-style:italic;color:var(--amber2)}
+/* summary ledger strip */
+.ledger{display:flex;gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+ margin:20px 0 4px}
+.ledger>div{flex:1;padding:12px 4px 11px;text-align:left}
+.ledger>div+div{border-left:1px solid var(--line);padding-left:14px}
+.ledger .num{font-family:var(--serif);font-size:27px;font-weight:700;color:var(--cream);line-height:1}
+.ledger .num.on{color:var(--amber2)} .ledger .num.off{color:var(--red)}
+.ledger .cap{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut2);margin-top:5px}
+h2{font-family:var(--serif);font-size:23px;font-weight:600;color:var(--cream);margin:34px 0 4px}
+h3{font-size:15.5px;font-weight:700;margin:0 0 7px;color:var(--ink)}
+.mut{color:var(--mut);line-height:1.62}.small{font-size:13px}
+.rule{border:0;border-top:1px solid var(--line);margin:26px 0}
+/* panels: squared, flat, used sparingly */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px;margin:18px 0}
+.card>h3:first-child{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--cream)}
+.note{border-left:3px solid var(--amber);padding:4px 0 4px 14px;line-height:1.62;color:#e8d9b4;
+ margin:18px 0;font-size:14px}
 .note b{color:var(--amber2)}
 .honest{font-size:12.5px;color:var(--mut2);line-height:1.6;margin-top:10px}
-/* ---------- forms ---------- */
-label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
- color:var(--mut);font-weight:600;margin:18px 0 8px}
-input[type=search],select{width:100%;padding:15px 16px;border-radius:12px;background:#081426;color:var(--ink);
+/* forms */
+label{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+ color:var(--mut);font-weight:700;margin:20px 0 8px}
+input[type=search],select{width:100%;padding:14px 15px;border-radius:5px;background:#060f1e;color:var(--ink);
  border:1px solid var(--line2);font-size:16px;font-family:var(--sans);appearance:none;-webkit-appearance:none}
-select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23f5a623' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
- background-repeat:no-repeat;background-position:right 16px center;padding-right:44px}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23f0a51f' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+ background-repeat:no-repeat;background-position:right 15px center;padding-right:42px}
 input[type=search]::placeholder{color:var(--mut2)}
-input[type=search]:focus,select:focus{border-color:var(--amber);outline:none;box-shadow:0 0 0 3px rgba(245,166,35,.16)}
-/* ---------- live board ---------- */
-.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:12px;margin-top:14px}
-.area{position:relative;text-align:left;width:100%;background:var(--panel);border:1px solid var(--line);
- border-radius:16px;padding:18px 18px 16px;color:var(--ink);cursor:pointer;font:inherit;
- transition:border-color .15s,transform .15s,background .15s;overflow:hidden}
-.area::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--grey)}
-.area.is-on::before{background:var(--amber)}
-.area.is-off::before{background:var(--red)}
-.area:hover{border-color:var(--line2);background:var(--panel2)}
-.area:active{transform:scale(.99)}
-.area-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.area .nm{font-family:var(--serif);font-size:23px;font-weight:600;color:var(--cream);line-height:1.1}
-.area .go{color:var(--mut2);flex:none;margin-top:4px}
-.area:hover .go{color:var(--amber)}
-.statusline{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:15px}
-.statusline b{font-weight:700}
-.statusline .when{color:var(--mut2);font-size:13px}
+input[type=search]:focus,select:focus{border-color:var(--amber);outline:none;box-shadow:0 0 0 2px rgba(240,165,31,.25)}
+/* live board: one ruled ledger, not a stack of cards */
+.board{border-top:2px solid var(--line2);margin-top:12px}
+.area{display:flex;width:100%;align-items:center;gap:12px;text-align:left;background:transparent;
+ border:0;border-bottom:1px solid var(--line);padding:15px 2px 14px;color:var(--ink);
+ cursor:pointer;font:inherit;transition:background .12s}
+.area:hover{background:rgba(255,255,255,.025)}
+.area:active{background:rgba(240,165,31,.06)}
+.area .lamp{margin-left:2px}
+.area .main{flex:1;min-width:0}
+.area .nm{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--cream);line-height:1.15}
+.area .sub{font-size:12px;color:var(--mut2);margin-top:3px;white-space:nowrap}
+.area .side{text-align:right;flex:none}
+.area .st{font-weight:800;font-size:14.5px;letter-spacing:.01em}
+.area .st.on{color:var(--amber2)} .area .st.off{color:var(--red)} .area .st.none{color:var(--grey)}
+.area .rel{font-family:var(--mono);font-size:12px;color:var(--mut);margin-top:4px}
+.area .rel b{font-weight:700}
+.relbar{width:74px;height:4px;background:#16283f;margin:6px 0 0 auto}
+.relbar i{display:block;height:100%;background:var(--amber)}
+.relbar i.good{background:var(--green)} .relbar i.poor{background:var(--red)}
 .lamp{width:11px;height:11px;border-radius:50%;flex:none}
-.lamp.g{background:var(--amber2);box-shadow:0 0 10px rgba(255,201,92,.85),0 0 0 4px rgba(245,166,35,.16)}
+.lamp.g{background:var(--amber2);box-shadow:0 0 0 3px rgba(240,165,31,.18)}
 .lamp.r{background:transparent;border:2px solid var(--red);width:9px;height:9px}
-.lamp.gr{background:var(--grey);opacity:.55}
-.dot{margin-right:9px;width:11px;height:11px;border-radius:50%;display:inline-block;vertical-align:-1px}
-.dot.g{background:var(--amber2);box-shadow:0 0 10px rgba(255,201,92,.85)}
-.dot.r{background:transparent;border:2px solid var(--red);width:9px;height:9px}
-.dot.gr{background:var(--grey);opacity:.55}
-.badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 10px;
- font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.04em;
- border:1px solid var(--line2);color:var(--mut);margin:10px 6px 0 0}
-.badge.good{color:#0a2e1f;background:var(--green);border-color:var(--green)}
-.badge.fair{color:var(--amber-ink);background:var(--amber);border-color:var(--amber)}
-.badge.poor{color:#fff;background:#c0392b;border-color:#c0392b}
-.badge.sample{color:var(--amber2);border-color:#5c4514;background:rgba(245,166,35,.08);
- text-transform:uppercase;letter-spacing:.12em;font-size:10px}
-.badge.conf{color:var(--teal);border-color:#17584c;background:rgba(46,196,166,.07)}
-/* ---------- report ---------- */
-.bigbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
-.bigbtn{border-radius:16px;padding:26px 12px 22px;font-family:var(--sans);font-size:20px;font-weight:800;
- cursor:pointer;min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
- transition:transform .12s,filter .12s}
-.bigbtn small{font-size:12.5px;font-weight:600;opacity:.75;letter-spacing:.02em}
-.bigbtn.on{background:var(--amber);color:var(--amber-ink);border:1px solid var(--amber);
- box-shadow:0 10px 28px rgba(245,166,35,.22)}
-.bigbtn.on:hover{filter:brightness(1.06)}
-.bigbtn.off{background:#0a1830;color:var(--ink);border:1px solid var(--line2)}
-.bigbtn.off:hover{border-color:var(--red)}
-.bigbtn:active{transform:scale(.98)}
-.btn{background:var(--amber);color:var(--amber-ink);border:1px solid var(--amber);border-radius:12px;
- padding:14px 20px;font-weight:800;font-size:15.5px;cursor:pointer;min-height:52px;font-family:var(--sans);
- display:inline-flex;align-items:center;gap:9px;transition:filter .12s,transform .12s}
-.btn:hover{filter:brightness(1.07)}.btn:active{transform:scale(.98)}
-.btn.ghost{background:transparent;color:var(--cream);border-color:var(--line2)}
-.btn.ghost:hover{border-color:var(--amber);color:var(--amber2);filter:none}
-.btn.smallbtn{padding:10px 15px;min-height:46px;font-size:14px}
-/* ---------- forecast ---------- */
-.forecast{font-family:var(--serif);font-size:clamp(30px,6.4vw,44px);font-weight:600;
- line-height:1.14;color:var(--cream);margin:4px 0 10px;max-width:16ch}
-.tip{font-size:16.5px;color:var(--mut);line-height:1.6;margin:0}
-.meter{height:8px;background:#081426;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:16px 0 8px}
-.meter i{display:block;height:100%;background:var(--amber);border-radius:99px}
-/* ---------- heat strip ---------- */
-.strip{display:grid;grid-template-columns:repeat(24,1fr);gap:2.5px;margin:14px 0 6px}
-.strip i{display:block;height:34px;border-radius:3px;background:#122540;border:1px solid rgba(255,255,255,.03)}
-.strip i.hi{background:var(--amber)}
-.strip i.mid{background:#8a6420}
-.strip i.lo{background:#1d3a5f}
-.stripLbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;
- color:var(--mut2);letter-spacing:.06em}
-/* ---------- lists / tables ---------- */
-.feed div{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.55;font-size:14.5px}
-.feed div:last-child{border:0;padding-bottom:2px}
-.feed .st-on{color:var(--amber2);font-weight:700}
-.feed .st-off{color:var(--red);font-weight:700}
-table{width:100%;border-collapse:collapse;margin-top:8px}
-td,th{padding:11px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14.5px}
+.lamp.gr{background:var(--grey);opacity:.5}
+.dot{margin-right:8px;width:10px;height:10px;border-radius:50%;display:inline-block;vertical-align:0}
+.dot.g{background:var(--amber2)} .dot.r{background:transparent;border:2px solid var(--red);width:8px;height:8px}
+.dot.gr{background:var(--grey);opacity:.5}
+/* tags: plain text, no candy pills */
+.badge{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--mut);margin-right:12px;white-space:nowrap}
+.badge.good{color:var(--green)} .badge.fair{color:var(--amber2)} .badge.poor{color:var(--red)}
+.badge.sample{color:var(--amber2);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+ border-bottom:1px dashed #8a6420;padding-bottom:1px;margin-right:0}
+.badge.conf{color:var(--teal)}
+/* rubber stamp for current status */
+.stamp{display:inline-block;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:.18em;
+ text-transform:uppercase;border:2px solid currentColor;border-radius:3px;padding:5px 10px 4px;
+ transform:rotate(-2deg)}
+.stamp.on{color:var(--amber2)} .stamp.off{color:var(--red)} .stamp.none{color:var(--grey)}
+/* report buttons: tactile, squared */
+.bigbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.bigbtn{border-radius:6px;padding:24px 10px 20px;font-family:var(--sans);font-size:20px;font-weight:800;
+ cursor:pointer;min-height:124px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+ transition:transform .1s,box-shadow .1s}
+.bigbtn small{font-size:12.5px;font-weight:600;opacity:.78}
+.bigbtn.on{background:var(--amber);color:var(--amber-ink);border:1px solid #c98412;
+ box-shadow:0 4px 0 #9a6508}
+.bigbtn.off{background:#0a1830;color:var(--ink);border:1px solid var(--line2);box-shadow:0 4px 0 #132a47}
+.bigbtn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.btn{background:var(--amber);color:var(--amber-ink);border:1px solid #c98412;border-radius:5px;
+ padding:13px 19px;font-weight:800;font-size:15px;cursor:pointer;min-height:50px;font-family:var(--sans);
+ display:inline-flex;align-items:center;gap:8px;box-shadow:0 3px 0 #9a6508;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #9a6508}
+.btn.ghost{background:transparent;color:var(--cream);border-color:var(--line2);box-shadow:none}
+.btn.ghost:hover{border-color:var(--amber);color:var(--amber2)}
+.btn.smallbtn{padding:9px 14px;min-height:44px;font-size:13.5px}
+.linkbtn{background:none;border:0;color:var(--amber2);font:inherit;font-weight:700;cursor:pointer;
+ padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+/* forecast: pinned paper notice */
+.notice{background:var(--paper);color:var(--paper-ink);border-radius:2px;padding:22px 20px 18px;
+ margin:18px 0;position:relative;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.notice::before{content:"";position:absolute;top:-7px;left:50%;margin-left:-7px;width:14px;height:14px;
+ border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd97a,#c98412 70%);
+ box-shadow:0 2px 4px rgba(0,0,0,.45)}
+.notice .nlabel{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--paper-mut);
+ font-weight:700;border-bottom:1px solid #d8cba6;padding-bottom:8px;margin-bottom:12px;
+ display:flex;justify-content:space-between;gap:10px}
+.forecast{font-family:var(--serif);font-size:clamp(29px,6.6vw,42px);font-weight:600;
+ line-height:1.14;color:var(--paper-ink);margin:0 0 8px}
+.tip{font-size:16px;color:#3d4a55;line-height:1.55;margin:0}
+.notice .badge{color:#3d4a55}.notice .badge.good{color:#177a4c}.notice .badge.fair{color:#9a6508}
+.notice .badge.poor{color:#b3372a}.notice .badge.conf{color:#0f7663}
+.notice .badge.sample{color:#9a6508;border-bottom-color:#c9a44e}
+.notice .honest{color:var(--paper-mut)}
+.notice .mut{color:#5d6a72}
+.meter{height:6px;background:#e2d5b2;overflow:hidden;margin:16px 0 8px}
+.meter i{display:block;height:100%;background:var(--amber)}
+/* heat strip */
+.strip{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;margin:14px 0 6px}
+.strip i{display:block;height:32px;background:#122540}
+.strip i.hi{background:var(--amber)} .strip i.mid{background:#8a6420} .strip i.lo{background:#1d3a5f}
+.stripLbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--mut2)}
+/* lists */
+.feed div{padding:11px 0;border-bottom:1px solid var(--line);line-height:1.55;font-size:14.5px}
+.feed div:last-child{border:0}
+.feed .st-on{color:var(--amber2);font-weight:700}.feed .st-off{color:var(--red);font-weight:700}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+td,th{padding:10px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14.5px}
 tr:last-child td,tr:last-child th{border-bottom:0}
-th{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.16em;color:var(--mut2);font-weight:600;width:42%}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--mut2);font-weight:700;width:42%}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.rankrow{display:flex;justify-content:space-between;gap:12px;align-items:center;
- padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.rankrow:last-child{border-bottom:0;padding-bottom:2px}
-.rankrow .rk{font-family:var(--mono);font-size:12px;color:var(--amber);margin-right:10px}
+/* ranked ledger rows */
+.rankrow{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line)}
+.rankrow:last-child{border-bottom:0}
+.rankrow .rk{font-family:var(--mono);font-size:12px;color:var(--mut2);width:24px;flex:none}
+.rankrow .rmain{flex:1;min-width:0}
 .rankrow .rnm{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--cream)}
+.rankrow .rsub{font-size:12px;color:var(--mut2);margin-top:2px;line-height:1.5}
+.rankrow .rpct{font-family:var(--serif);font-size:24px;font-weight:700;text-align:right;flex:none;line-height:1}
+.rankrow .rpct small{display:block;font-family:var(--sans);font-size:11px;font-weight:700;
+ letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.rpct.good{color:var(--green)}.rpct.fair{color:var(--amber2)}.rpct.poor{color:var(--red)}
+.rankbar{height:3px;background:#16283f;margin-top:7px;max-width:190px}
+.rankbar i{display:block;height:100%;background:var(--amber)}
+.rankbar i.good{background:var(--green)}.rankbar i.poor{background:var(--red)}
+.verdict{border-left:3px solid var(--amber);padding:2px 0 2px 16px;margin:22px 0}
+.verdict p{font-family:var(--serif);font-size:21px;line-height:1.45;color:var(--cream);margin:0 0 8px}
 .hidden{display:none!important}
-.banner{background:#2c0f14;border:1px solid #7c2430;color:#ffc9c2;border-radius:12px;
- padding:14px 17px;line-height:1.6;margin:16px 0;font-size:14.5px}
-.ok{background:#0a2a22;border:1px solid #17584c;color:#b9ecdd;border-radius:12px;
- padding:14px 17px;line-height:1.6;margin:16px 0;font-size:14.5px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
-.stepnum{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--amber);line-height:1;margin-bottom:12px}
-footer{border-top:1px solid var(--line);color:var(--mut2);font-size:12.5px;line-height:1.75;
- padding:24px 0 10px;margin-top:44px}
+.banner{background:#2c0f14;border:1px solid #7c2430;color:#ffc9c2;border-radius:5px;
+ padding:13px 16px;line-height:1.6;margin:16px 0;font-size:14.5px}
+.ok{background:#0a2a22;border:1px solid #17584c;color:#b9ecdd;border-radius:5px;
+ padding:13px 16px;line-height:1.6;margin:16px 0;font-size:14.5px}
+/* about: prose + ruled steps */
+.steps{border-top:2px solid var(--line2);margin-top:14px}
+.step{display:flex;gap:16px;padding:16px 2px;border-bottom:1px solid var(--line)}
+.stepnum{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--amber);line-height:1;flex:none;width:30px}
+.step h3{margin-bottom:4px}.step p{margin:0}
+footer{border-top:3px double var(--line2);color:var(--mut2);font-size:12.5px;line-height:1.75;
+ padding:20px 0 8px;margin-top:44px}
 footer b{color:var(--mut)}
 a{color:var(--teal)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-/* ---------- bottom nav ---------- */
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;
- background:rgba(7,15,28,.96);border-top:1px solid var(--line);
- display:flex;justify-content:center;padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
-nav.tabs button{flex:1;max-width:200px;background:transparent;color:var(--mut);border:0;border-radius:12px;
- padding:9px 4px 7px;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.03em;
- cursor:pointer;min-height:54px;display:flex;flex-direction:column;align-items:center;gap:4px;
- transition:color .12s,background .12s}
-nav.tabs button svg{opacity:.75}
-nav.tabs button:hover{color:var(--ink)}
-nav.tabs button.active{color:var(--amber2);background:rgba(245,166,35,.09)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#060f1e;
+ border-top:1px solid var(--line2);display:flex;justify-content:center;
+ padding:0 8px env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;max-width:200px;background:transparent;color:var(--mut);border:0;
+ border-top:3px solid transparent;padding:9px 4px 10px;font-family:var(--sans);font-size:12px;
+ font-weight:700;cursor:pointer;min-height:56px;display:flex;flex-direction:column;align-items:center;gap:4px}
+nav.tabs button svg{opacity:.7}
+nav.tabs button.active{color:var(--amber2);border-top-color:var(--amber)}
 nav.tabs button.active svg{opacity:1}
-/* ---------- skeleton / loading ---------- */
-.skel{border-radius:10px;background:linear-gradient(100deg,#0e2038 40%,#16304f 50%,#0e2038 60%);
- background-size:200% 100%;animation:sh 1.4s infinite}
-@keyframes sh{to{background-position:-200% 0}}
+.skel{background:#10233c;animation:pulse 1.3s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.empty{border:1px dashed var(--line2);border-radius:5px;padding:20px;margin:16px 0;color:var(--mut);line-height:1.65}
+.empty h3{color:var(--cream);font-family:var(--serif);font-size:19px}
 @media(max-width:640px){.vs{grid-template-columns:1fr}}
 @media(max-width:430px){
- .wrap{padding:0 15px 112px}.pill{display:none}
- .hero{padding-top:30px}.card{padding:18px}
- .bigbtn{font-size:18px;min-height:118px;padding:20px 8px}
- .areas{grid-template-columns:1fr}
- .strip i{height:28px}
+ .wrap{padding:0 15px 104px}.dateline{font-size:10px}.logo{font-size:22px}.logo-sub{font-size:9.5px}
+ .bigbtn{font-size:18px;min-height:116px}
+ .strip i{height:27px}.card{padding:17px}
+ .ledger .num{font-size:23px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body><div class="wrap">
-<header><div class="mast"><div class="brand"><div class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22L19 10h-6.5L13 2z" fill="#f5a623"/></svg></div><div><div class="logo">NEPA <b>Prophet</b></div><div class="logo-sub">Ilorin light board</div></div></div><div class="pill"><i></i>Africa/Lagos · WAT</div></div></header>
+<header><div class="mast"><div class="brand"><div class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22L19 10h-6.5L13 2z" fill="#f5a623"/></svg></div><div><div class="logo">NEPA <b>Prophet</b></div><div class="logo-sub">Ilorin light board</div></div></div><div class="dateline" id="dateline">Ilorin, Kwara State<br><b>Africa/Lagos · WAT</b></div></div></header>
 <div id="errBox" class="banner hidden" role="alert"></div>
-<main id="app" aria-live="polite"><div class="hero"><div class="kicker">Ilorin · Kwara State</div><div class="skel" style="height:52px;max-width:420px"></div><div class="skel" style="height:18px;max-width:520px;margin-top:18px"></div><div class="skel" style="height:18px;max-width:380px;margin-top:9px"></div></div><div class="areas"><div class="skel" style="height:128px"></div><div class="skel" style="height:128px"></div><div class="skel" style="height:128px"></div><div class="skel" style="height:128px"></div></div><p class="honest" style="margin-top:16px">Loading Ilorin light board… If this stays here, check your data and reload the page.</p></main>
+<main id="app" aria-live="polite"><div class="pagehead"><div class="skel" style="height:38px;max-width:300px"></div><div class="skel" style="height:16px;max-width:460px;margin-top:16px"></div></div><div class="board" style="margin-top:26px"><div class="skel" style="height:62px;margin-bottom:1px"></div><div class="skel" style="height:62px;margin-bottom:1px"></div><div class="skel" style="height:62px;margin-bottom:1px"></div><div class="skel" style="height:62px"></div></div><p class="honest" style="margin-top:16px">Loading Ilorin light board… If this stays here, check your data and reload the page.</p></main>
 <footer>NEPA Prophet — community-reported estimate, not official outage information. Areas are approximate: power cuts follow feeders and transformers, not neighbourhood names, so your street can differ from the next street.<br>
 Reference/support build prepared for David with an AI coding agent (Muse). The registered Kwara hackathon participant builds his own prototype on site; check the official rules or ask a mentor for scoring and tool details. Per the organisers' setup guide, participant AI credits cover Cline/OpenRouter use at the hackathon.</footer>
 </div>
@@ -457,10 +473,18 @@ let compareA="tanke",compareB="gra",rankWorstFirst=false,lastConfirm="";
 const HONEST="Community-reported estimate, not official outage information.";
 function sampleBadge(has){return has?'<span class="badge sample">Sample data</span>':"";}
 function relBadge(rel){if(!rel||rel.pct===null)return'<span class="badge">No data yet</span>';
- return '<span class="badge '+rel.label.toLowerCase()+'">'+rel.pct+"% • "+rel.label+"</span>";}
+ return '<span class="badge '+rel.label.toLowerCase()+'">'+rel.pct+"% · "+rel.label+"</span>";}
 function statusView(st){if(st.status==="on")return{dot:"g",text:"Light On"};
  if(st.status==="off")return{dot:"r",text:"Light Off"};
  return{dot:"gr",text:"No recent report"};}
+function rankRow(i,name,rel,hasSample,sub){
+ const cls=rel&&rel.label?rel.label.toLowerCase():"";
+ return '<div class="rankrow"><span class="rk">'+String(i+1).padStart(2,"0")+'</span>'
+  +'<span class="rmain"><span class="rnm">'+esc(name)+'</span> '+sampleBadge(hasSample)
+  +'<span class="rsub" style="display:block">'+sub+"</span>"
+  +(rel&&rel.pct!==null?'<span class="rankbar" style="display:block"><i class="'+cls+'" style="width:'+rel.pct+'%"></i></span>':"")
+  +'</span><span class="rpct '+cls+'">'+(rel&&rel.pct!==null?rel.pct+"%":"—")
+  +"<small>"+(rel&&rel.label?rel.label:"No data")+"</small></span></div>";}
 function stripHTML(pattern){return '<div class="strip" role="img" aria-label="Hour by hour pattern, midnight to 11pm Africa/Lagos time">'
  +pattern.map((v,h)=>'<i title="'+fmtHour(h)+" — "+(v===null?"no data":Math.round(v*100)+"% of days on")+'" class="'+(v===null?"":v>=0.6?"hi":v>=0.4?"mid":"lo")+'"></i>').join("")
  +'</div><div class="stripLbl"><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>11pm</span></div>'
@@ -477,42 +501,47 @@ function renderHome(){
  const cards=list.map(a=>{const st=currentStatus(allReports(),a.id,now);
   const rel=reliability(allReports(),a.id,now,7);const sv=statusView(st);
   const w=windowStats(allReports(),a.id,now,7);
-  return '<button class="area '+(st.status==="on"?"is-on":st.status==="off"?"is-off":"")+'" data-detail="'+a.id+'">'
-   +'<span class="area-top"><span class="nm">'+a.name+'</span>'
-   +'<svg class="go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></span>'
-   +'<span class="statusline"><span class="lamp '+sv.dot+'"></span><b>'+sv.text+'</b>'
-   +'<span class="when">last reported '+(st.lastAt?agoText(st.lastAt,now):"never")+"</span></span>"
-   +"<span>"+relBadge(rel)+sampleBadge(w.hasSample)+"</span></button>";}).join("");
+  const stCls=st.status==="on"?"on":st.status==="off"?"off":"none";
+  return '<button class="area" data-detail="'+a.id+'">'
+   +'<span class="lamp '+sv.dot+'"></span>'
+   +'<span class="main"><span class="nm">'+a.name+'</span>'
+   +'<span class="sub" style="display:block">'+(st.lastAt?agoText(st.lastAt,now).replace(" minutes ago"," min ago").replace(" minute ago"," min ago"):"no report yet")+(w.hasSample?' · <span class="badge sample">Sample data</span>':"")+"</span></span>"
+   +'<span class="side"><span class="st '+stCls+'">'+sv.text+'</span>'
+   +(rel.pct!==null?'<span class="rel" style="display:block">7-day <b>'+rel.pct+"% · "+rel.label+'</b></span><span class="relbar" style="display:block"><i class="'+rel.label.toLowerCase()+'" style="width:'+rel.pct+'%"></i></span>':'<span class="rel" style="display:block">no data yet</span>')
+   +"</span></button>";}).join("");
  /* Govern angle: worst areas this week (last 7 days), ranked worst first,
     sample-labelled with confidence — a view a DisCo / state team could use
     to see where community-reported supply looks weakest. */
  const worst=AREAS.map(a=>{const f=forecast(allReports(),a.id,now);
    return{a,rel:f.reliability,confidence:f.confidence,basedOn:f.basedOn,hasSample:f.hasSample};})
   .filter(x=>x.rel&&x.rel.pct!==null).sort((x,y)=>x.rel.pct-y.rel.pct).slice(0,5);
+ const onCount=AREAS.filter(a=>currentStatus(allReports(),a.id,now).status==="on").length;
+ const offCount=AREAS.filter(a=>currentStatus(allReports(),a.id,now).status==="off").length;
  $("#app").innerHTML=
-  '<section class="hero"><div class="kicker">Ilorin · Kwara State</div><h1>Stop guessing. <em>Start planning.</em></h1>'
-  +'<p>Residents of Ilorin report Light On or Light Off. NEPA Prophet turns those reports into live status, reliability and a plain-language forecast — so you can plan charging, pumping water and work.</p></section>'
-  +'<div class="note"><b>Honest data note:</b> starter figures are clearly labelled <b>Sample data</b> and are never presented as real statistics. Your own reports replace the picture as they come in. '+HONEST+"</div>"
-  +'<label for="search">Search your area</label><input type="search" id="search" placeholder="e.g. Tanke, GRA, Basin…" value="'+esc(searchText)+'">'
-  +'<h2><span class="no">01</span>Live Board</h2><p class="mut small">Status from community reports in Africa/Lagos time. Tap an area for its forecast.</p>'
-  +(list.length?'<div class="areas">'+cards+"</div>"
-    :'<div class="card"><h3>No area matches “'+esc(searchText)+'”</h3><p class="mut">Try another spelling, or pick from: '+AREAS.map(a=>a.name).join(", ")+".</p></div>")
+  '<section class="pagehead"><h1>Light dey <em>your area?</em></h1>'
+  +'<p><span class="tagline">Stop guessing. Start planning.</span> Neighbours report Light On or Off — see where light is now, and when it is likely next.</p></section>'
+  +'<div class="ledger"><div><div class="num on">'+onCount+'</div><div class="cap">Areas with light</div></div>'
+  +'<div><div class="num off">'+offCount+'</div><div class="cap">Areas in darkness</div></div>'
+  +'<div><div class="num">'+AREAS.length+'</div><div class="cap">Ilorin areas tracked</div></div></div>'
+  +'<label for="search">Find your area</label><input type="search" id="search" placeholder="Tanke, GRA, Basin…" value="'+esc(searchText)+'">'
+  +'<h2>Live Board</h2><p class="mut small">From community reports, Africa/Lagos time. Tap an area for its forecast. Starter figures are labelled <b>Sample data</b> — not real statistics. '+HONEST+"</p>"
+  +(list.length?'<div class="board">'+cards+"</div>"
+    :'<div class="empty"><h3>No area matches “'+esc(searchText)+'”</h3><p style="margin:0">Check the spelling, or pick from: '+AREAS.map(a=>a.name).join(", ")+".</p></div>")
   +'<div class="card"><h3>Worst areas this week</h3>'
   +'<p class="mut small">Ranked by lowest community-reported reliability over the last 7 days. A distribution company or state team could use a view like this to see where supply looks weakest and where to ask harder questions. '+HONEST+"</p>"
-  +worst.map((x,i)=>'<div class="rankrow"><span><span class="rk">'+String(i+1).padStart(2,"0")+'</span><span class="rnm">'+x.a.name+"</span> "+sampleBadge(x.hasSample)
-    +'<br><span class="small mut">'+esc(x.basedOn||"")+" • Confidence: "+esc(x.confidence||"—")+"</span></span>"
-    +relBadge(x.rel)+"</div>").join("")
+  +worst.map((x,i)=>rankRow(i,x.a.name,x.rel,x.hasSample,esc(x.basedOn||"")+" · Confidence: "+esc(x.confidence||"—"))).join("")
   +"</div>"
-  +'<div class="card"><h3>Moving? Check the light first.</h3><p class="mut">Compare any two Ilorin areas side by side before you rent, relocate your shop, or choose where to charge.</p>'
-  +'<button class="btn" data-navto="compare">Compare areas</button></div>';
+  +'<div class="verdict"><p>Moving? Check the light first.</p>'
+  +'<p class="mut" style="font-family:var(--sans);font-size:14.5px">Compare any two Ilorin areas before you rent house, move shop, or decide where to charge.</p>'
+  +'<button class="linkbtn" data-navto="compare">Compare areas →</button></div>';
  const s=$("#search");s.addEventListener("input",()=>{searchText=s.value;
   const pos=s.selectionStart;renderHome();const n=$("#search");n.focus();
   try{n.setSelectionRange(pos,pos);}catch(e){}});
  bindCommon();
 }
 function renderReport(){
- $("#app").innerHTML='<section class="hero"><div class="kicker">One tap · No login</div><h1>Report <em>light</em></h1>'
-  +'<p>One tap helps your whole street plan. No account, no login, no personal data — just your area and the time.</p></section>'
+ $("#app").innerHTML='<section class="pagehead"><h1>How light be <em>for your side?</em></h1>'
+  +'<p>One tap. No account, no login, nothing personal — just your area and the time. Your report helps the whole street plan.</p></section>'
   +(lastConfirm?'<div class="ok" role="status">'+esc(lastConfirm)+"</div>":"")
   +'<div class="card"><label for="reportArea">Your area</label>'
   +'<select id="reportArea">'+AREAS.map(a=>'<option value="'+a.id+'"'+(a.id===reportArea?" selected":"")+">"+a.name+"</option>").join("")+"</select>"
@@ -556,13 +585,15 @@ function renderDetail(){
   +"</p>"
   +(f.reliability&&f.reliability.pct!==null
     ?'<div class="meter"><i style="width:'+f.reliability.pct+'%"></i></div><p class="mut small">Reliability: estimated share of hours with light over the last 7 days.</p>':"");}
- $("#app").innerHTML='<button class="btn ghost smallbtn" data-navto="home">← Live Board</button>'
-  +'<section class="hero"><div class="kicker">Area forecast</div><h1>'+esc(a.name)+'</h1><p><span class="dot '+sv.dot+'"></span><b>'+sv.text+"</b>"
-  +' <span class="mut">• last reported '+(st.lastAt?agoText(st.lastAt,now):"never")+"</span></p></section>"
-  +'<div class="card"><label>Forecast</label>'+forecastCard
+ const stampCls=st.status==="on"?"on":st.status==="off"?"off":"none";
+ $("#app").innerHTML='<p style="margin:18px 0 0"><button class="linkbtn" data-navto="home">← Back to Live Board</button></p>'
+  +'<section class="pagehead" style="padding-top:10px"><h1>'+esc(a.name)+'</h1>'
+  +(lastConfirm?'<div class="ok" role="status">'+esc(lastConfirm)+"</div>":"")
+  +'<p><span class="stamp '+stampCls+'">'+sv.text+'</span> <span class="mut">last reported '+(st.lastAt?agoText(st.lastAt,now):"never")+"</span></p></section>"
+  +'<div class="notice"><div class="nlabel"><span>Forecast</span><span>'+esc(a.name)+", Ilorin</span></div>"+forecastCard
   +'<p class="honest">'+HONEST+"</p></div>"
-  +'<div class="card"><h3>7-day pattern by hour</h3>'+stripHTML(f.pattern)+sampleBadge(f.hasSample)+"</div>"
-  +'<div class="card"><h3>Recent reports</h3>'+recentHTML(a.id,6)+"</div>"
+  +'<h2>When light usually comes</h2><p class="mut small">7-day pattern by hour of day.</p>'+stripHTML(f.pattern)+"<p>"+sampleBadge(f.hasSample)+"</p>"
+  +'<h2>Recent reports</h2>'+recentHTML(a.id,6)
   +'<button class="btn" id="detailReport">Report light in '+esc(a.name)+"</button>"
   +'<p class="honest">Areas are approximate: power cuts follow feeders and transformers rather than neighbourhood names, so one street can have light while the next does not.</p>';
  $("#detailReport").addEventListener("click",()=>{reportArea=a.id;lastConfirm="";view="report";syncTabs();render();});
@@ -572,7 +603,7 @@ function compareCard(id){
  const s=compareStats(allReports(),id,NOW());
  const hourText=x=>x?fmtHour(x.hour)+" ("+Math.round(x.share*100)+"% of days on)":"No data yet";
  return '<div class="card" style="margin:0"><h3>'+esc(areaName(id))+"</h3>"
-  +"<div>"+relBadge(s.reliability)+sampleBadge(s.hasSample)+"</div>"
+  +"<p style='margin:0 0 4px'>"+relBadge(s.reliability)+sampleBadge(s.hasSample)+"</p>"
   +'<table><tr><th>Reliability</th><td>'+(s.reliability.pct===null?"No data yet":s.reliability.pct+"% • "+s.reliability.label)+"</td></tr>"
   +"<tr><th>Avg light / day</th><td>"+(s.avgHoursPerDay===null?"No data yet":s.avgHoursPerDay+" hours")+"</td></tr>"
   +"<tr><th>Best hour</th><td>"+hourText(s.best)+"</td></tr>"
@@ -589,20 +620,19 @@ function renderCompare(){
  const opts=sel=>AREAS.map(a=>'<option value="'+a.id+'"'+(a.id===sel?" selected":"")+">"+a.name+"</option>").join("");
  const verdict=compareVerdict(areaName(compareA),compareStats(allReports(),compareA,now),
   areaName(compareB),compareStats(allReports(),compareB,now));
- $("#app").innerHTML='<section class="hero"><div class="kicker">Before you move</div><h1>Compare <em>areas</em></h1>'
-  +'<p>Moving? Check the light first. Reliability uses the longest available window, up to 30 days, in Africa/Lagos time.</p></section>'
+ $("#app").innerHTML='<section class="pagehead"><h1>Before you move, <em>check light.</em></h1>'
+  +'<p>Moving? Check the light first. Reliability below uses the longest available window, up to 30 days, Africa/Lagos time.</p></section>'
   +'<div class="note">Community-reported estimate, not official. Power can differ street by street because of transformers, so also ask residents before you decide.</div>'
-  +'<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">'
-  +"<h3 style='margin:0'>Ranked by reliability</h3>"
-  +'<button class="btn ghost smallbtn" id="rankToggle">'+(rankWorstFirst?"Show best first":"Show worst first")+"</button></div>"
-  +ranked.map((x,i)=>'<div class="rankrow"><span><span class="rk">'+String(i+1).padStart(2,"0")+'</span><span class="rnm">'+x.a.name+"</span> "+sampleBadge(x.s.hasSample)
-    +'<br><span class="small mut">Confidence: '+esc(x.s.confidence)+" • "+esc(x.s.basedOn)+"</span></span>"
-    +relBadge(x.s.reliability)+"</div>").join("")+"</div>"
-  +'<h2><span class="no">02</span>Pick any two areas</h2><div class="vs">'
+  +'<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">'
+  +'<h2 style="margin-top:10px;font-size:21px">Ranked by reliability</h2>'
+  +'<button class="linkbtn" id="rankToggle">'+(rankWorstFirst?"Show best first":"Show worst first")+"</button></div>"
+  +'<div class="board">'
+  +ranked.map((x,i)=>rankRow(i,x.a.name,x.s.reliability,x.s.hasSample,"Confidence: "+esc(x.s.confidence)+" · "+esc(x.s.basedOn))).join("")+"</div>"
+  +'<h2>Pick any two areas</h2><div class="vs">'
   +'<div><label for="cmpA">First area</label><select id="cmpA">'+opts(compareA)+"</select></div>"
   +'<div><label for="cmpB">Second area</label><select id="cmpB">'+opts(compareB)+"</select></div></div>"
   +'<div class="vs">'+compareCard(compareA)+compareCard(compareB)+"</div>"
-  +'<div class="card"><h3>Plain-language verdict</h3><p style="font-size:18px;line-height:1.6;margin:0">'+esc(verdict)+"</p>"
+  +'<div class="verdict"><p>'+esc(verdict)+"</p>"
   +'<p class="honest">'+HONEST+" Sample data is labelled wherever seeded data is used.</p></div>";
  $("#rankToggle").addEventListener("click",()=>{rankWorstFirst=!rankWorstFirst;renderCompare();});
  $("#cmpA").addEventListener("change",e=>{compareA=e.target.value;renderCompare();});
@@ -610,12 +640,12 @@ function renderCompare(){
  bindCommon();
 }
 function renderAbout(){
- $("#app").innerHTML='<section class="hero"><div class="kicker">How it works</div><h1>About <em>NEPA Prophet</em></h1>'
-  +'<p>Built for Ilorin residents, students, traders and small businesses on low-end Android phones with weak data. No account. No login. Big tap targets. Plain English.</p></section>'
-  +'<h2><span class="no">01</span>How it works</h2><div class="steps">'
-  +'<div class="card" style="margin:0"><div class="stepnum">1</div><h3>Report</h3><p class="mut">Tap Light On or Light Off for your area. We save only the area, status, time (UTC) and an anonymous random device id — never personal data.</p></div>'
-  +'<div class="card" style="margin:0"><div class="stepnum">2</div><h3>We learn the pattern</h3><p class="mut">Reports are grouped by area and hour of day in Africa/Lagos time (WAT). Reliability is the estimated share of hours with light over the last 7 days.</p></div>'
-  +'<div class="card" style="margin:0"><div class="stepnum">3</div><h3>You plan</h3><p class="mut">You get a plain forecast like “Light likely 18:00-22:00” with a tip — charge now, or plan for a power bank tonight. Confidence and report counts are always shown.</p></div></div>'
+ $("#app").innerHTML='<section class="pagehead"><h1>About this <em>board</em></h1>'
+  +'<p>NEPA Prophet is for Ilorin residents, students, traders and small businesses — including people on low-end Android phones with weak data. No account. No login. Plain English, big buttons.</p></section>'
+  +'<h2>How it works</h2><div class="steps">'
+  +'<div class="step"><div class="stepnum">1</div><div><h3>Report</h3><p class="mut">Tap Light On or Light Off for your area. We save only the area, status, time (UTC) and an anonymous random device id — never personal data.</p></div></div>'
+  +'<div class="step"><div class="stepnum">2</div><div><h3>We learn the pattern</h3><p class="mut">Reports are grouped by area and hour of day in Africa/Lagos time (WAT). Reliability is the estimated share of hours with light over the last 7 days.</p></div></div>'
+  +'<div class="step"><div class="stepnum">3</div><div><h3>You plan</h3><p class="mut">You get a plain forecast like “Light likely 18:00-22:00” with a tip — charge now, or plan for a power bank tonight. Confidence and report counts are always shown.</p></div></div></div>'
   +'<div class="card"><h3>Honesty note — read this one</h3>'
   +'<p class="mut">'+HONEST+' Starter figures are <b>Sample data</b>, labelled everywhere they are used, and are never presented as real statistics. '
   +"A confident forecast window is only shown at Medium confidence or better (at least 10 reports over at least 3 days); below that you will see an “Early estimate” instead of a confident window. "
@@ -649,6 +679,9 @@ function render(){
 document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>{
  view=b.dataset.nav;if(view!=="report")lastConfirm="";syncTabs();render();window.scrollTo(0,0);}));
 if(!storageOK)showError("Saving on this device is not available in this browser. You can still browse and report for this session.");
+try{const dl=$("#dateline");if(dl){const d=new Date();
+ dl.innerHTML=d.toLocaleDateString("en-NG",{timeZone:"Africa/Lagos",weekday:"short",day:"numeric",month:"short",year:"numeric"})
+ +"<br><b>"+d.toLocaleTimeString("en-NG",{timeZone:"Africa/Lagos",hour:"numeric",minute:"2-digit"})+" WAT</b> · Ilorin";}}catch(e){}
 render();
 </script>
 </body></html>

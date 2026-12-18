@@ -1,96 +1,519 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NEPA Prophet — Know when light go come</title>
-<meta name="description" content="Community power reports and light forecasts for Ilorin areas.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEPA Prophet — Stop guessing. Start planning.</title>
+<meta name="description" content="Community-reported electricity status, reliability and plain-language light forecasts for Ilorin areas. Community-reported estimate, not official outage information.">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#06120e;color:#e8f5ee}
-a{color:#34d399}.wrap{max-width:1120px;margin:auto;padding:20px}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
-.logo{font-family:Fraunces,serif;font-size:28px}.logo b{color:#34d399}.pill{border:1px solid #1f4d3a;border-radius:999px;padding:7px 12px;font-size:12px;color:#a7d7c0}
-.hero{padding:42px 0 26px}.hero h1{font-family:Fraunces,serif;font-size:clamp(40px,7vw,76px);line-height:.98;margin:0 0 16px;max-width:760px}
-.hero h1 em{color:#fbbf24;font-style:normal}.hero p{color:#a7c9b8;font-size:18px;max-width:640px;line-height:1.6}
-.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
-.card{background:linear-gradient(160deg,#0b2118,#08170f);border:1px solid #17402f;border-radius:22px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#7fb89c;font-weight:700}
-select{width:100%;margin:10px 0 18px;padding:15px;border-radius:14px;background:#06120e;color:#fff;border:1px solid #245c43;font-size:16px}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}button{border:0;border-radius:16px;padding:18px;font-weight:800;font-size:16px;cursor:pointer}
-.on{background:#fbbf24;color:#231600}.off{background:#122e21;color:#e8f5ee;border:1px solid #2a5c44}button:active{transform:scale(.98)}
-.status{font-size:13px;color:#8fc7ab;margin-top:12px;min-height:18px}
-.big{font-family:Fraunces,serif;font-size:44px;line-height:1.05;margin:10px 0}.muted{color:#9fc6b1;line-height:1.6}
-.meter{height:12px;background:#102a1e;border-radius:99px;overflow:hidden;margin:14px 0}.meter i{display:block;height:100%;background:linear-gradient(90deg,#059669,#34d399,#fbbf24)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.stat{background:#071a12;border:1px solid #173d2c;border-radius:16px;padding:14px}.stat b{font-size:22px;display:block}.stat span{font-size:11px;color:#7fb89c;text-transform:uppercase;letter-spacing:.08em}
-h2{font-family:Fraunces,serif;font-size:32px;margin:34px 0 14px}
-.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.area{background:#0a1f16;border:1px solid #173d2c;border-radius:18px;padding:16px;cursor:pointer;text-align:left;color:#e8f5ee;width:100%}
-.area:hover{border-color:#34d399}.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px}.g{background:#34d399;box-shadow:0 0 14px #34d399}.r{background:#f87171}.area small{color:#8fc7ab;display:block;margin-top:6px;line-height:1.5}
-.chart{display:flex;align-items:end;gap:10px;height:180px;padding-top:20px}.bar{flex:1;background:linear-gradient(#fbbf24,#059669);border-radius:10px 10px 4px 4px;min-height:8px;position:relative}
-.bar span{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-size:11px;color:#8fc7ab}.bar b{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:12px}
-.feed{display:grid;gap:10px}.feed div{background:#0a1f16;border:1px solid #173d2c;border-radius:14px;padding:13px 15px;color:#c8e6d5;font-size:14px}
-.note{border-left:3px solid #fbbf24;padding:12px 16px;background:#141a0d;border-radius:0 14px 14px 0;color:#d9e8c9;line-height:1.6;margin:22px 0}
-footer{color:#6f9c86;padding:34px 0;font-size:13px;line-height:1.7}
+:root{--navy:#071426;--navy2:#0b1f3a;--card:#0e2547;--line:#1d3a63;--ink:#eef4ff;--mut:#a9bedd;--amber:#ffb627;--teal:#2dd4bf;--red:#fb7185;--grey:#94a3b8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 480px at 85% -10%,#123a6e 0,transparent 60%),linear-gradient(180deg,var(--navy),#050e1d 70%);color:var(--ink);min-height:100vh}
+.wrap{max-width:980px;margin:auto;padding:16px 16px 96px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0 4px}
+.logo{font-size:24px;font-weight:900;letter-spacing:-.02em}.logo b{color:var(--amber)}.logo span{color:var(--teal)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12px;color:var(--mut);white-space:nowrap}
+.hero{padding:26px 0 14px}.hero h1{font-size:clamp(34px,8vw,58px);line-height:1.02;margin:0 0 10px;letter-spacing:-.03em}
+.hero h1 em{color:var(--amber);font-style:normal}.hero p{color:var(--mut);font-size:17px;line-height:1.55;margin:0;max-width:640px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(5,14,29,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:8px;z-index:20}
+nav.tabs button{flex:1;max-width:190px;background:transparent;color:var(--mut);border:0;border-radius:12px;padding:12px 6px;font-size:14px;font-weight:700;cursor:pointer;min-height:48px}
+nav.tabs button.active{background:var(--navy2);color:var(--amber)}
+.card{background:linear-gradient(165deg,var(--card),#0a1c38);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+h2{font-size:24px;margin:22px 0 6px;letter-spacing:-.02em}h3{margin:0 0 8px;font-size:18px}
+.mut{color:var(--mut);line-height:1.6}.small{font-size:13px}
+input[type=search],select{width:100%;padding:15px;border-radius:14px;background:#061426;color:var(--ink);border:1px solid var(--line);font-size:16px;margin:8px 0 12px}
+label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:800}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:12px}
+.area{text-align:left;width:100%;background:linear-gradient(165deg,var(--card),#0a1c38);border:1px solid var(--line);border-radius:18px;padding:16px;color:var(--ink);cursor:pointer;font:inherit}
+.area:hover{border-color:var(--teal)}.area .nm{font-size:19px;font-weight:850}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:middle}
+.g{background:#34d399;box-shadow:0 0 14px #34d399}.r{background:var(--red);box-shadow:0 0 12px rgba(251,113,133,.7)}.gr{background:var(--grey)}
+.badge{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;border:1px solid var(--line);color:var(--mut);margin:3px 4px 0 0}
+.badge.good{color:#052e22;background:#34d399;border-color:#34d399}.badge.fair{color:#3a2600;background:var(--amber);border-color:var(--amber)}
+.badge.poor{color:#fff;background:#be123c;border-color:#be123c}.badge.sample{color:var(--amber);border-color:#7a5a12;background:rgba(255,182,39,.09)}
+.badge.conf{color:var(--teal)}
+.bigbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.bigbtn{border:0;border-radius:20px;padding:30px 10px;font-size:21px;font-weight:900;cursor:pointer;min-height:104px}
+.bigbtn.on{background:linear-gradient(160deg,#ffd166,var(--amber));color:#2b1a00}
+.bigbtn.off{background:#13294d;color:var(--ink);border:1px solid var(--line)}
+.bigbtn:active{transform:scale(.98)}
+.btn{background:var(--amber);color:#2b1a00;border:0;border-radius:14px;padding:14px 18px;font-weight:850;font-size:16px;cursor:pointer;min-height:50px}
+.btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+.btn.smallbtn{padding:10px 14px;min-height:44px;font-size:14px}
+.note{border-left:4px solid var(--amber);background:rgba(255,182,39,.08);padding:13px 16px;border-radius:0 14px 14px 0;line-height:1.6;color:#fde9bd;margin:14px 0}
+.honest{font-size:13px;color:var(--mut);line-height:1.55;margin-top:10px}
+.forecast{font-size:clamp(27px,6vw,40px);font-weight:900;line-height:1.12;letter-spacing:-.02em;margin:8px 0}
+.meter{height:12px;background:#061426;border-radius:99px;overflow:hidden;margin:10px 0}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--amber))}
+.strip{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;margin:10px 0 4px}
+.strip i{display:block;height:30px;border-radius:4px;background:#162c4f}
+.strip i.hi{background:var(--amber)}.strip i.mid{background:#0f766e}.strip i.lo{background:#27436e}
+.stripLbl{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+.feed div{padding:11px 0;border-bottom:1px solid var(--line);line-height:1.5}.feed div:last-child{border:0}
+table{width:100%;border-collapse:collapse}td,th{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--teal)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.vs{grid-template-columns:1fr}.bigbtns{grid-template-columns:1fr 1fr}}
+.rankrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.hidden{display:none!important}
+.banner{background:#3b0a1e;border:1px solid #9f1239;color:#fecdd3;border-radius:14px;padding:13px 16px;line-height:1.55;margin:12px 0}
+.ok{background:#06302a;border:1px solid #0f766e;color:#99f6e4;border-radius:14px;padding:13px 16px;line-height:1.55;margin:12px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.stepnum{width:34px;height:34px;border-radius:50%;background:var(--amber);color:#2b1a00;font-weight:900;display:grid;place-items:center;margin-bottom:10px}
+footer{color:var(--mut);font-size:13px;line-height:1.7;padding:26px 0 8px}
+a{color:var(--teal)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media(max-width:400px){.wrap{padding:12px 12px 96px}.bigbtn{font-size:18px;padding:24px 6px}.pill{display:none}}
 </style></head><body><div class="wrap">
-<header><div class="logo">NEPA <b>Prophet</b> ⚡</div><div class="pill">Ilorin • Community power intel</div></header>
-<section class="hero"><h1>Know when light go come. <em>Charge before e go.</em></h1>
-<p>Residents report Light On / Light Off for their area. NEPA Prophet learns the pattern and forecasts the likely window — so you fit plan charging, pumping water, and work.</p></section>
-
-<div class="grid">
-<section class="card"><label>Your area</label><select id="area"></select>
-<div class="btns"><button class="on" id="btnOn">💡 Light Don Come</button><button class="off" id="btnOff">🌑 Light Don Go</button></div>
-<div class="status" id="status">Tap one button — your report helps your whole street.</div>
-<div class="stats"><div class="stat"><b id="repCount">0</b><span>Reports</span></div><div class="stat"><b id="onNow">–</b><span>Areas on now</span></div><div class="stat"><b id="avgRel">–</b><span>Avg reliability</span></div></div>
-</section>
-
-<section class="card"><label>Forecast</label><div class="big" id="forecast">—</div><p class="muted" id="advice">—</p>
-<label>Reliability</label><div class="meter"><i id="meter" style="width:50%"></i></div>
-<p class="muted" id="relText">—</p></section>
+<header><div class="logo">NEPA <b>Prophet</b> <span>⚡</span></div><div class="pill">Ilorin • Africa/Lagos (WAT)</div></header>
+<div id="errBox" class="banner hidden" role="alert"></div>
+<main id="app" aria-live="polite"><div class="card"><h3>Loading Ilorin light board…</h3><p class="mut">One moment. If this stays here, check your data and reload the page.</p></div></main>
+<footer>NEPA Prophet — community-reported estimate, not official outage information. Areas are approximate: power cuts follow feeders and transformers, not neighbourhood names, so your street can differ from the next street.<br>
+Reference/support build prepared for David with an AI coding agent (Muse). The registered Kwara hackathon participant builds his own prototype on site; check the official rules or ask a mentor for scoring and tool details. Per the organisers' setup guide, participant AI credits cover Cline/OpenRouter use at the hackathon.</footer>
 </div>
-
-<h2>Live areas</h2><div class="areas" id="areas"></div>
-
-<div class="grid" style="margin-top:8px">
-<section class="card"><h2 style="margin-top:0">Last 7 days pattern</h2><p class="muted" id="chartSub">Hours of light per day</p><div class="chart" id="chart"></div><div style="height:28px"></div></section>
-<section class="card"><h2 style="margin-top:0">Recent reports</h2><div class="feed" id="feed"></div></section>
-</div>
-
-<div class="note"><b>Honest data note:</b> Starter figures are clearly labelled <b>sample data</b> for demo. Your taps are saved on this device (localStorage) and update the forecast instantly. Roadmap beyond electricity: water supply, waste collection, flooding and fuel availability alerts.</div>
-<footer>NEPA Prophet — Govern track concept. Built as a reference/support build; hackathon prototype to be built on site by the registered participant.<br>Forecasts are community-pattern estimates, not a guarantee from the distribution company.</footer>
-</div>
+<nav class="tabs" aria-label="Main">
+<button data-nav="home" class="active">🏠 Live Board</button>
+<button data-nav="report">⚡ Report</button>
+<button data-nav="compare">⚖️ Compare</button>
+<button data-nav="about">ℹ️ About</button>
+</nav>
 <script>
+"use strict";
+/* ============================================================
+   NEPA Prophet — core logic (pure, DOM-free, unit-tested)
+   Data model:
+     areas   = [{id, name}]
+     reports = [{id, area_id, status:"on"|"off", created_at (ISO, UTC),
+                 device_id (anonymous random id), is_sample (bool)}]
+   TIME RULE: timestamps are stored in UTC. Every hour-of-day,
+   "today/tomorrow" and "X minutes ago" calculation is done in
+   Africa/Lagos time (WAT, UTC+1, no daylight saving).
+   ============================================================ */
+/*CORE_START*/
 const AREAS=[
-{name:"Tanke",window:"6:00–10:00 PM",rel:72,on:true,hours:[7,8,6,9,7,8,7]},
-{name:"GRA",window:"7:00–11:00 PM",rel:84,on:true,hours:[10,11,9,12,10,11,10]},
-{name:"Challenge",window:"5:30–9:30 PM",rel:63,on:false,hours:[6,5,7,6,8,6,6]},
-{name:"Fate",window:"6:30–10:30 PM",rel:78,on:true,hours:[9,8,10,9,8,9,9]},
-{name:"Adewole",window:"4:00–8:00 PM",rel:55,on:false,hours:[5,6,4,7,5,6,5]},
-{name:"Oja-Oba",window:"7:30–10:30 PM",rel:61,on:false,hours:[6,7,5,6,7,5,6]},
-{name:"Sawmill",window:"3:00–7:00 PM",rel:49,on:false,hours:[4,5,6,4,5,4,5]},
-{name:"Kulende",window:"6:00–11:00 PM",rel:80,on:true,hours:[10,9,11,10,9,10,10]},
-{name:"Irewolede",window:"5:00–9:00 PM",rel:67,on:true,hours:[7,8,7,6,8,7,7]},
-{name:"Oloje",window:"8:00–11:00 PM",rel:58,on:false,hours:[5,6,7,5,6,7,6]},
-{name:"Zango",window:"4:30–8:30 PM",rel:52,on:false,hours:[5,4,6,5,6,5,5]},
-{name:"Airport Area",window:"6:00–9:00 PM",rel:70,on:true,hours:[8,7,9,8,7,8,8]}];
-let reports=[];try{reports=JSON.parse(localStorage.getItem("nepaReports")||"[]")}catch(e){}
-const $=id=>document.getElementById(id), sel=$("area");
-AREAS.forEach(a=>{let o=document.createElement("option");o.value=a.name;o.textContent=a.name;sel.appendChild(o)});
-function areaState(a){let mine=reports.filter(r=>r.area===a.name);let on=mine.length?mine[mine.length-1].on:a.on;
-let rel=Math.max(5,Math.min(97,a.rel+mine.filter(r=>r.on).length*2-mine.filter(r=>!r.on).length*2));return{on,rel,count:mine.length}}
-function render(){
- let a=AREAS.find(x=>x.name===sel.value)||AREAS[0],s=areaState(a);
- $("forecast").textContent=a.name+": light likely "+a.window;
- $("advice").textContent=s.on?"Light dey now — charge phone, power bank and pump water now, no wait.":"Light no dey now — conserve battery. Next likely window na "+a.window+".";
- $("meter").style.width=s.rel+"%";$("relText").textContent=s.rel+"% reliability • based on sample pattern"+(s.count?" + "+s.count+" of your report(s)":"");
- $("repCount").textContent=reports.length;
- let states=AREAS.map(areaState);$("onNow").textContent=states.filter(x=>x.on).length+"/"+AREAS.length;
- $("avgRel").textContent=Math.round(states.reduce((t,x)=>t+x.rel,0)/AREAS.length)+"%";
- $("areas").innerHTML=AREAS.map(x=>{let st=areaState(x);return `<button class="area" data-a="${x.name}"><span class="dot ${st.on?'g':'r'}"></span><b>${x.name}</b><small>${st.on?"Light ON now":"Light OFF now"} • ${st.rel}% reliable<br>Likely ${x.window}</small></button>`}).join("");
- document.querySelectorAll(".area").forEach(b=>b.onclick=()=>{sel.value=b.dataset.a;render();window.scrollTo({top:0,behavior:"smooth"})});
- let max=Math.max(...a.hours);$("chartSub").textContent=a.name+" — hours of light per day (sample pattern)";
- $("chart").innerHTML=a.hours.map((h,i)=>`<div class="bar" style="height:${h/max*100}%"><b>${h}h</b><span>${["Fri","Sat","Sun","Mon","Tue","Wed","Thu"][i]}</span></div>`).join("");
- let feed=reports.slice(-5).reverse();
- $("feed").innerHTML=feed.length?feed.map(r=>`<div>${r.on?"💡":"🌑"} <b>${r.area}</b> — Light ${r.on?"ON":"OFF"}<br><small>${new Date(r.t).toLocaleString()}</small></div>`).join("")
- :`<div>Sample feed: GRA light ON • Challenge light OFF • Tanke light ON<br><small>Labelled sample data — your first report will appear here.</small></div>`;
+ {id:"tanke",name:"Tanke"},{id:"gra",name:"GRA"},{id:"challenge",name:"Challenge"},
+ {id:"unity",name:"Unity"},{id:"basin",name:"Basin"},{id:"sango",name:"Sango"},
+ {id:"fate",name:"Fate"},{id:"oloje",name:"Oloje"},{id:"adewole",name:"Adewole"},
+ {id:"ipata",name:"Ipata"}];
+const WAT_OFFSET_MS=60*60*1000; // Africa/Lagos = UTC+1, always (no DST)
+/* Convert a UTC epoch ms to Lagos wall-clock parts by shifting +1h
+   and then reading UTC fields — exact for WAT, no DST surprises. */
+function lagosParts(ms){const d=new Date(ms+WAT_OFFSET_MS);
+ return{year:d.getUTCFullYear(),month:d.getUTCMonth(),day:d.getUTCDate(),
+ hour:d.getUTCHours(),minute:d.getUTCMinutes(),
+ dateKey:d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0")};}
+function lagosHour(ms){return lagosParts(ms).hour;}
+function minutesAgo(ms,now){return Math.max(0,Math.floor((now-ms)/60000));}
+function agoText(ms,now){const m=minutesAgo(ms,now);
+ if(m<1)return"just now";if(m===1)return"1 minute ago";if(m<60)return m+" minutes ago";
+ const h=Math.floor(m/60);if(h===1)return"1 hour ago";if(h<24)return h+" hours ago";
+ const d=Math.floor(h/24);return d===1?"1 day ago":d+" days ago";}
+function areaReports(reports,areaId){return reports.filter(r=>r.area_id===areaId)
+ .slice().sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at));}
+/* CURRENT STATUS (exact rule): conflicts are resolved by majority in
+   the last 60 minutes (tie -> most recent report wins). With no report
+   in the last 60 minutes, use the latest report within 3 hours.
+   Older than 3 hours -> "none" (No recent report). */
+function currentStatus(reports,areaId,now){
+ const rs=areaReports(reports,areaId).filter(r=>Date.parse(r.created_at)<=now);
+ if(!rs.length)return{status:"none",lastAt:null};
+ const last=rs[rs.length-1],lastAt=Date.parse(last.created_at);
+ const recent=rs.filter(r=>now-Date.parse(r.created_at)<=60*60000);
+ if(recent.length){let on=0,off=0;recent.forEach(r=>r.status==="on"?on++:off++);
+  const status=on>off?"on":off>on?"off":last.status;
+  return{status,lastAt,basis:"majority-60m"};}
+ if(now-lastAt<=3*60*60000)return{status:last.status,lastAt,basis:"latest-3h"};
+ return{status:"none",lastAt,basis:"stale"};}
+/* Hour-slot status: group reports by Lagos date+hour; a slot is "on"
+   when on-reports are the majority in that slot (tie -> latest). */
+function hourSlots(reports,areaId,sinceMs,now){
+ const map=new Map();
+ areaReports(reports,areaId).forEach(r=>{const t=Date.parse(r.created_at);
+  if(t<sinceMs||t>now)return;const p=lagosParts(t),key=p.dateKey+"T"+p.hour;
+  if(!map.has(key))map.set(key,{dateKey:p.dateKey,hour:p.hour,on:0,off:0,lastStatus:r.status,lastAt:t});
+  const s=map.get(key);r.status==="on"?s.on++:s.off++;
+  if(t>=s.lastAt){s.lastAt=t;s.lastStatus=r.status;}});
+ return[...map.values()].map(s=>({...s,
+  status:s.on>s.off?"on":s.off>s.on?"off":s.lastStatus}));}
+function reliabilityLabel(pct){return pct>=70?"Good":pct>=45?"Fair":"Poor";}
+/* RELIABILITY (exact rule): estimated share of hours with light over
+   the window (7 days for forecasts), as a percentage.
+   >=70% Good, 45-69% Fair, <45% Poor. */
+/* Window start: Lagos midnight (days-1) days ago, so a "last 7 days"
+   window covers exactly 7 Lagos calendar days including today. */
+function sinceMsForDays(now,days){const p=lagosParts(now);
+ return Date.UTC(p.year,p.month,p.day-(days-1),0,0)-WAT_OFFSET_MS;}
+function reliability(reports,areaId,now,days){
+ const slots=hourSlots(reports,areaId,sinceMsForDays(now,days),now);
+ if(!slots.length)return{pct:null,label:null,slots:0,onSlots:0};
+ const on=slots.filter(s=>s.status==="on").length;
+ const pct=Math.round(on/slots.length*100);
+ return{pct,label:reliabilityLabel(pct),slots:slots.length,onSlots:on};}
+/* PATTERN (exact rule): for each Lagos hour 0-23, the share of days
+   light was on at that hour, over the window. null = no data. */
+function hourPattern(reports,areaId,now,days){
+ const slots=hourSlots(reports,areaId,sinceMsForDays(now,days),now);
+ const byHour=Array.from({length:24},()=>({on:0,total:0}));
+ slots.forEach(s=>{byHour[s.hour].total++;if(s.status==="on")byHour[s.hour].on++;});
+ return byHour.map(h=>h.total?h.on/h.total:null);}
+/* Confidence for a FORECAST (exact rule, last 7 days):
+   Low = fewer than 10 reports or fewer than 3 days ("Early estimate");
+   Medium = 10-49 reports over at least 3 days;
+   High = 50+ reports over at least 5 days. */
+function forecastConfidence(n,days){
+ if(n<10||days<3)return"Low";
+ if(n>=50&&days>=5)return"High";
+ return"Medium";}
+/* Confidence for COMPARE (exact rule, up to 30 days):
+   Low = under 20 reports or under 7 days;
+   High = 100+ reports over 21+ days; otherwise Medium. */
+function compareConfidence(n,days){
+ if(n<20||days<7)return"Low";
+ if(n>=100&&days>=21)return"High";
+ return"Medium";}
+function windowStats(reports,areaId,now,days){
+ const rs=areaReports(reports,areaId).filter(r=>{const t=Date.parse(r.created_at);
+  return t>=sinceMsForDays(now,days)&&t<=now;});
+ const daySet=new Set(rs.map(r=>lagosParts(Date.parse(r.created_at)).dateKey));
+ return{reports:rs,n:rs.length,days:daySet.size,
+  hasSample:rs.some(r=>r.is_sample),hasReal:rs.some(r=>!r.is_sample)};}
+function fmtHour(h){return String(((h%24)+24)%24).padStart(2,"0")+":00";}
+/* FORECAST (exact rules, always from the last 7 days):
+   - No reports at all -> "No reports yet. Be the first to report."
+   - Confidence label + "Based on N reports over D days." always shown.
+   - MINIMUM-REPORTS GUARD: a confident window is only shown at
+     Medium confidence or better. Low confidence shows an
+     "Early estimate" with no confident window.
+   - Window: next upcoming block of Lagos hours whose historical
+     on-share is >= 60% -> "Light likely H:00-H:00". If the current
+     hour is inside such a block -> "Light likely until H:00".
+     No such block -> "No strong pattern yet."
+   - Tips: on now = "Light is on - charge now";
+     window soon = "Charge devices when light comes";
+     poor reliability = "Consider a power bank or generator plan tonight." */
+function forecast(reports,areaId,now){
+ const all=areaReports(reports,areaId).filter(r=>Date.parse(r.created_at)<=now);
+ if(!all.length)return{kind:"none",headline:"No reports yet. Be the first to report.",
+  confidence:null,basedOn:null,tip:null,reliability:null,pattern:Array(24).fill(null),
+  hasSample:false};
+ const w=windowStats(reports,areaId,now,7);
+ const rel=reliability(reports,areaId,now,7);
+ const pattern=hourPattern(reports,areaId,now,7);
+ const confidence=forecastConfidence(w.n,w.days);
+ const basedOn="Based on "+w.n+" reports over "+w.days+" days.";
+ const cur=currentStatus(reports,areaId,now);
+ const curHour=lagosHour(now);
+ const strong=h=>pattern[h]!==null&&pattern[h]>=0.60;
+ let headline=null,windowStartIn=null;
+ if(confidence==="Low"){
+  headline="Early estimate — not enough reports yet for a confident forecast window.";
+ }else if(strong(curHour)){
+  let end=curHour;while(strong((end+1)%24)&&(end-curHour)<23)end++;
+  headline="Light likely until "+fmtHour(end+1)+(end+1>=24?" tomorrow":"");windowStartIn=0;
+ }else{
+  let found=null;
+  for(let step=1;step<=24;step++){const h=(curHour+step)%24;
+   if(strong(h)){let end=h;while(strong((end+1)%24)&&((end-h+24)%24)<23)end++;
+    found={start:h,end:(end+1)%24,step};break;}}
+  if(found){headline="Light likely "+fmtHour(found.start)+"-"+fmtHour(found.end)+(found.end<=found.start?" (into tomorrow)":"");
+   windowStartIn=found.step;}
+  else headline="No strong pattern yet.";
+ }
+ let tip=null;
+ if(cur.status==="on")tip="Light is on - charge now";
+ else if(windowStartIn!==null&&windowStartIn<=4&&confidence!=="Low")
+  tip="Charge devices when light comes";
+ else if(rel.label==="Poor")
+  tip="Consider a power bank or generator plan tonight.";
+ else if(confidence==="Low")
+  tip="More reports from your area will make this forecast sharper.";
+ else tip="Charge devices when light comes";
+ return{kind:"forecast",headline,confidence,basedOn,tip,reliability:rel,
+  pattern,current:cur,hasSample:w.hasSample,n:w.n,days:w.days};}
+/* SPAM GUARD (exact rule): one report per device_id per area every
+   10 minutes. Returns {allowed, waitMinutes}. */
+function spamCheck(userReports,areaId,deviceId,now){
+ const mine=userReports.filter(r=>r.area_id===areaId&&r.device_id===deviceId&&!r.is_sample);
+ if(!mine.length)return{allowed:true,waitMinutes:0};
+ const last=Math.max(...mine.map(r=>Date.parse(r.created_at)));
+ const elapsed=now-last;
+ if(elapsed>=10*60000)return{allowed:true,waitMinutes:0};
+ return{allowed:false,waitMinutes:Math.max(1,Math.ceil((10*60000-elapsed)/60000))};}
+/* COMPARE stats over the longest available window, up to 30 days. */
+function compareStats(reports,areaId,now){
+ const w=windowStats(reports,areaId,now,30);
+ const rel=reliability(reports,areaId,now,30);
+ const pattern=hourPattern(reports,areaId,now,30);
+ const slots=hourSlots(reports,areaId,sinceMsForDays(now,30),now);
+ const daySet=new Set(slots.map(s=>s.dateKey));
+ const onSlots=slots.filter(s=>s.status==="on").length;
+ const avgHoursPerDay=daySet.size?Math.round(onSlots/daySet.size*10)/10:null;
+ let best=null,worst=null;
+ pattern.forEach((share,h)=>{if(share===null)return;
+  if(!best||share>best.share)best={hour:h,share};
+  if(!worst||share<worst.share)worst={hour:h,share};});
+ const evening=pattern.slice(17,23).filter(v=>v!==null);
+ const eveningShare=evening.length?evening.reduce((a,b)=>a+b,0)/evening.length:null;
+ return{n:w.n,days:w.days,hasSample:w.hasSample,reliability:rel,pattern,
+  avgHoursPerDay,best,worst,eveningShare,
+  confidence:compareConfidence(w.n,w.days),
+  basedOn:"Based on "+w.n+" reports over "+w.days+" days."};}
+function compareVerdict(nameA,a,nameB,b){
+ if(a.reliability.pct===null||b.reliability.pct===null)
+  return"Not enough reports yet to compare these two areas fairly.";
+ const eveA=a.eveningShare||0,eveB=b.eveningShare||0;
+ const eveWinner=eveA>=eveB?nameA:nameB;
+ const steadyWinner=a.reliability.pct>=b.reliability.pct?nameA:nameB;
+ if(eveWinner===steadyWinner)
+  return eveWinner+" has light more often overall, including in the evening.";
+ return eveWinner+" has light more often in the evening; "+steadyWinner+" is steadier overall.";}
+/* Deterministic PRNG so sample data is stable within a Lagos day. */
+function mulberry32(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;
+ let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;
+ return((t^t>>>14)>>>0)/4294967296;};}
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){
+ h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+/* Sample profiles: probability light is on, by Lagos hour.
+   GRA reliable; Tanke/Sango mostly evenings; Basin/Ipata poor; etc. */
+const SAMPLE_PROFILES={
+ gra:{base:.82,blocks:[[6,9,.9],[18,23,.92]]},
+ unity:{base:.68,blocks:[[7,10,.8],[18,22,.85]]},
+ fate:{base:.62,blocks:[[6,9,.75],[18,23,.82]]},
+ tanke:{base:.34,blocks:[[18,22,.78],[6,8,.5]]},
+ sango:{base:.36,blocks:[[17,22,.74],[7,9,.52]]},
+ challenge:{base:.48,blocks:[[9,16,.62],[19,22,.6]]},
+ adewole:{base:.44,blocks:[[6,11,.66],[19,21,.5]]},
+ oloje:{base:.3,blocks:[[19,23,.62]]},
+ basin:{base:.24,blocks:[[18,21,.45]]},
+ ipata:{base:.2,blocks:[[19,22,.4],[6,7,.35]]}};
+function sampleProb(areaId,hour){const p=SAMPLE_PROFILES[areaId]||{base:.4,blocks:[]};
+ let prob=p.base;p.blocks.forEach(([s,e,v])=>{if(hour>=s&&hour<e)prob=v;});return prob;}
+/* Seed 30 days of realistic SAMPLE reports (one per hour per area),
+   each row is_sample:true, device_id "sample-seed". Timestamps are
+   stored in UTC; the hour pattern is built in Africa/Lagos time. */
+function seedSampleReports(now){
+ const today=lagosParts(now),out=[];
+ AREAS.forEach(area=>{
+  const rnd=mulberry32(hashStr(area.id+"|"+today.dateKey));
+  for(let d=29;d>=0;d--)for(let h=0;h<24;h++){
+   const minute=5+Math.floor(rnd()*45);
+   /* Lagos wall time -> UTC epoch: Date.UTC(...) is the wall time
+      read as UTC, so subtract the +1h WAT offset. */
+   const t=Date.UTC(today.year,today.month,today.day-d,h,minute)-WAT_OFFSET_MS;
+   if(t>now)continue;
+   out.push({id:"sample-"+area.id+"-"+d+"-"+h,area_id:area.id,
+    status:rnd()<sampleProb(area.id,h)?"on":"off",
+    created_at:new Date(t).toISOString(),
+    device_id:"sample-seed",is_sample:true});}});
+ return out;}
+/*CORE_END*/
+/* ================= UI layer (DOM) ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let storageOK=true;
+function lsGet(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f;}
+ catch(e){storageOK=false;return f;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}
+ catch(e){storageOK=false;showError("Your browser could not save on this device. Reports will still show for now, but may disappear when you reload.");}}
+function showError(msg){const b=$("#errBox");b.textContent=msg;b.classList.remove("hidden");}
+let deviceId=lsGet("nepaDeviceId",null);
+if(!deviceId){deviceId="dev-"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+ lsSet("nepaDeviceId",deviceId);}
+let userReports=lsGet("nepaUserReportsV2",[]);
+if(!Array.isArray(userReports))userReports=[];
+const NOW=()=>Date.now();
+let sampleReports=seedSampleReports(NOW());
+const allReports=()=>sampleReports.concat(userReports);
+const areaName=id=>(AREAS.find(a=>a.id===id)||{}).name||id;
+let view="home",detailArea="tanke",reportArea="tanke",searchText="";
+let compareA="tanke",compareB="gra",rankWorstFirst=false,lastConfirm="";
+const HONEST="Community-reported estimate, not official outage information.";
+function sampleBadge(has){return has?'<span class="badge sample">Sample data</span>':"";}
+function relBadge(rel){if(!rel||rel.pct===null)return'<span class="badge">No data yet</span>';
+ return '<span class="badge '+rel.label.toLowerCase()+'">'+rel.pct+"% • "+rel.label+"</span>";}
+function statusView(st){if(st.status==="on")return{dot:"g",text:"Light On"};
+ if(st.status==="off")return{dot:"r",text:"Light Off"};
+ return{dot:"gr",text:"No recent report"};}
+function stripHTML(pattern){return '<div class="strip" role="img" aria-label="Hour by hour pattern, midnight to 11pm Africa/Lagos time">'
+ +pattern.map((v,h)=>'<i title="'+fmtHour(h)+" — "+(v===null?"no data":Math.round(v*100)+"% of days on")+'" class="'+(v===null?"":v>=0.6?"hi":v>=0.4?"mid":"lo")+'"></i>').join("")
+ +'</div><div class="stripLbl"><span>12am</span><span>6am</span><span>12pm</span><span>6pm</span><span>11pm</span></div>'
+ +'<p class="honest">Each block is one hour of the day (Africa/Lagos time). Amber = light on most days at that hour.</p>';}
+function recentHTML(areaId,limit){const rs=areaReports(allReports(),areaId).slice(-limit).reverse();
+ if(!rs.length)return'<p class="mut">No reports yet for this area. Be the first to report.</p>';
+ return '<div class="feed">'+rs.map(r=>"<div>"+(r.status==="on"?"💡 <b>Light On</b>":"🌑 <b>Light Off</b>")
+  +" — "+esc(areaName(r.area_id))+"<br><span class='small mut'>"+agoText(Date.parse(r.created_at),NOW())
+  +" • "+new Date(Date.parse(r.created_at)).toLocaleString("en-NG",{timeZone:"Africa/Lagos"})
+  +" WAT</span>"+(r.is_sample?' <span class="badge sample">Sample data</span>':"")+"</div>").join("")+"</div>";}
+function renderHome(){
+ const now=NOW(),q=searchText.trim().toLowerCase();
+ const list=AREAS.filter(a=>!q||a.name.toLowerCase().includes(q));
+ const cards=list.map(a=>{const st=currentStatus(allReports(),a.id,now);
+  const rel=reliability(allReports(),a.id,now,7);const sv=statusView(st);
+  const w=windowStats(allReports(),a.id,now,7);
+  return '<button class="area" data-detail="'+a.id+'"><span class="dot '+sv.dot+'"></span><span class="nm">'+a.name+"</span>"
+   +'<div style="margin-top:6px"><b>'+sv.text+"</b> <span class='mut small'>• last reported "
+   +(st.lastAt?agoText(st.lastAt,now):"never")+"</span></div>"
+   +"<div>"+relBadge(rel)+sampleBadge(w.hasSample)+"</div></button>";}).join("");
+ /* Govern angle: worst areas this week (last 7 days), ranked worst first,
+    sample-labelled with confidence — a view a DisCo / state team could use
+    to see where community-reported supply looks weakest. */
+ const worst=AREAS.map(a=>{const f=forecast(allReports(),a.id,now);
+   return{a,rel:f.reliability,confidence:f.confidence,basedOn:f.basedOn,hasSample:f.hasSample};})
+  .filter(x=>x.rel&&x.rel.pct!==null).sort((x,y)=>x.rel.pct-y.rel.pct).slice(0,5);
+ $("#app").innerHTML=
+  '<section class="hero"><h1>Stop guessing. <em>Start planning.</em></h1>'
+  +'<p>Residents of Ilorin report Light On or Light Off. NEPA Prophet turns those reports into live status, reliability and a plain-language forecast — so you can plan charging, pumping water and work.</p></section>'
+  +'<div class="note"><b>Honest data note:</b> starter figures are clearly labelled <b>Sample data</b> and are never presented as real statistics. Your own reports replace the picture as they come in. '+HONEST+"</div>"
+  +'<label for="search">Search your area</label><input type="search" id="search" placeholder="e.g. Tanke, GRA, Basin…" value="'+esc(searchText)+'">'
+  +'<h2>Live Board</h2><p class="mut small">Status from community reports in Africa/Lagos time. Tap an area for its forecast.</p>'
+  +(list.length?'<div class="areas">'+cards+"</div>"
+    :'<div class="card"><h3>No area matches “'+esc(searchText)+'”</h3><p class="mut">Try another spelling, or pick from: '+AREAS.map(a=>a.name).join(", ")+".</p></div>")
+  +'<div class="card"><h3>🏛️ Worst areas this week</h3>'
+  +'<p class="mut small">Ranked by lowest community-reported reliability over the last 7 days. A distribution company or state team could use a view like this to see where supply looks weakest and where to ask harder questions. '+HONEST+"</p>"
+  +worst.map((x,i)=>'<div class="rankrow"><span><b>'+(i+1)+". "+x.a.name+"</b> "+sampleBadge(x.hasSample)
+    +'<br><span class="small mut">'+esc(x.basedOn||"")+" • Confidence: "+esc(x.confidence||"—")+"</span></span>"
+    +relBadge(x.rel)+"</div>").join("")
+  +"</div>"
+  +'<div class="card"><h3>Moving? Check the light first.</h3><p class="mut">Compare any two Ilorin areas side by side before you rent, relocate your shop, or choose where to charge.</p>'
+  +'<button class="btn" data-navto="compare">Compare areas</button></div>';
+ const s=$("#search");s.addEventListener("input",()=>{searchText=s.value;
+  const pos=s.selectionStart;renderHome();const n=$("#search");n.focus();
+  try{n.setSelectionRange(pos,pos);}catch(e){}});
+ bindCommon();
 }
-function report(on){reports.push({area:sel.value,on,t:Date.now()});localStorage.setItem("nepaReports",JSON.stringify(reports));
-$("status").textContent="✅ Report saved for "+sel.value+" — forecast updated. Thank you!";render()}
-$("btnOn").onclick=()=>report(true);$("btnOff").onclick=()=>report(false);sel.onchange=render;render();
-</script></body></html>
+function renderReport(){
+ $("#app").innerHTML='<section class="hero"><h1>Report <em>light</em></h1>'
+  +'<p>One tap helps your whole street plan. No account, no login, no personal data — just your area and the time.</p></section>'
+  +(lastConfirm?'<div class="ok" role="status">'+esc(lastConfirm)+"</div>":"")
+  +'<div class="card"><label for="reportArea">Your area</label>'
+  +'<select id="reportArea">'+AREAS.map(a=>'<option value="'+a.id+'"'+(a.id===reportArea?" selected":"")+">"+a.name+"</option>").join("")+"</select>"
+  +'<div class="bigbtns"><button class="bigbtn on" id="btnOn">💡<br>Light On</button>'
+  +'<button class="bigbtn off" id="btnOff">🌑<br>Light Off</button></div>'
+  +'<p class="honest">'+HONEST+" Areas are approximate — power follows feeders and transformers, not neighbourhood names.</p>"
+  +'<p class="honest">Fair-use guard: one report per area from this device every 10 minutes, so one phone cannot flood the board.</p></div>'
+  +'<div class="card"><h3>Recent reports — '+esc(areaName(reportArea))+"</h3>"+recentHTML(reportArea,5)+"</div>";
+ $("#reportArea").addEventListener("change",e=>{reportArea=e.target.value;lastConfirm="";renderReport();});
+ $("#btnOn").addEventListener("click",()=>submitReport("on"));
+ $("#btnOff").addEventListener("click",()=>submitReport("off"));
+ bindCommon();
+}
+function submitReport(status){
+ const now=NOW();
+ const check=spamCheck(userReports,reportArea,deviceId,now);
+ if(!check.allowed){lastConfirm="Easy, neighbour — you already reported for "+areaName(reportArea)
+  +" recently. You can report again in about "+check.waitMinutes+" minute(s). Your last report still counts.";
+  renderReport();return;}
+ userReports.push({id:"r-"+now.toString(36)+Math.random().toString(36).slice(2,7),
+  area_id:reportArea,status,created_at:new Date(now).toISOString(),
+  device_id:deviceId,is_sample:false});
+ lsSet("nepaUserReportsV2",userReports);
+ lastConfirm="✅ Thank you! Light "+(status==="on"?"On":"Off")+" reported for "+areaName(reportArea)
+  +". The Live Board and forecast have updated.";
+ detailArea=reportArea;view="detail";syncTabs();render();
+}
+function renderDetail(){
+ const now=NOW(),a=AREAS.find(x=>x.id===detailArea)||AREAS[0];
+ const f=forecast(allReports(),a.id,now);
+ const st=currentStatus(allReports(),a.id,now),sv=statusView(st);
+ let forecastCard;
+ if(f.kind==="none"){forecastCard='<div class="forecast">'+esc(f.headline)+"</div>";}
+ else{forecastCard='<div class="forecast">'+esc(f.headline)+"</div>"
+  +'<p class="mut" style="font-size:17px">'+esc(f.tip||"")+"</p>"
+  +"<div>"+relBadge(f.reliability)
+  +'<span class="badge conf">Confidence: '+esc(f.confidence)+(f.confidence==="Low"?" • Early estimate":"")+"</span>"
+  +sampleBadge(f.hasSample)+"</div>"
+  +'<p class="honest">'+esc(f.basedOn)+" Forecast always uses the last 7 days, in Africa/Lagos time."
+  +(f.confidence==="Low"?" A confident window is only shown once an area reaches Medium confidence (at least 10 reports over at least 3 days).":"")
+  +"</p>"
+  +(f.reliability&&f.reliability.pct!==null
+    ?'<div class="meter"><i style="width:'+f.reliability.pct+'%"></i></div><p class="mut small">Reliability: estimated share of hours with light over the last 7 days.</p>':"");}
+ $("#app").innerHTML='<button class="btn ghost smallbtn" data-navto="home">← Live Board</button>'
+  +'<section class="hero"><h1>'+esc(a.name)+'</h1><p><span class="dot '+sv.dot+'"></span><b>'+sv.text+"</b>"
+  +' <span class="mut">• last reported '+(st.lastAt?agoText(st.lastAt,now):"never")+"</span></p></section>"
+  +'<div class="card"><label>Forecast</label>'+forecastCard
+  +'<p class="honest">'+HONEST+"</p></div>"
+  +'<div class="card"><h3>7-day pattern by hour</h3>'+stripHTML(f.pattern)+sampleBadge(f.hasSample)+"</div>"
+  +'<div class="card"><h3>Recent reports</h3>'+recentHTML(a.id,6)+"</div>"
+  +'<button class="btn" id="detailReport">⚡ Report light in '+esc(a.name)+"</button>"
+  +'<p class="honest">Areas are approximate: power cuts follow feeders and transformers rather than neighbourhood names, so one street can have light while the next does not.</p>';
+ $("#detailReport").addEventListener("click",()=>{reportArea=a.id;lastConfirm="";view="report";syncTabs();render();});
+ bindCommon();
+}
+function compareCard(id){
+ const s=compareStats(allReports(),id,NOW());
+ const hourText=x=>x?fmtHour(x.hour)+" ("+Math.round(x.share*100)+"% of days on)":"No data yet";
+ return '<div class="card" style="margin:0"><h3>'+esc(areaName(id))+"</h3>"
+  +"<div>"+relBadge(s.reliability)+sampleBadge(s.hasSample)+"</div>"
+  +'<table><tr><th>Reliability</th><td>'+(s.reliability.pct===null?"No data yet":s.reliability.pct+"% • "+s.reliability.label)+"</td></tr>"
+  +"<tr><th>Avg light / day</th><td>"+(s.avgHoursPerDay===null?"No data yet":s.avgHoursPerDay+" hours")+"</td></tr>"
+  +"<tr><th>Best hour</th><td>"+hourText(s.best)+"</td></tr>"
+  +"<tr><th>Worst hour</th><td>"+hourText(s.worst)+"</td></tr></table>"
+  +stripHTML(s.pattern)
+  +'<p class="honest">Confidence: <b>'+esc(s.confidence)+"</b> • "+esc(s.basedOn)+"</p></div>";
+}
+function renderCompare(){
+ const now=NOW();
+ const ranked=AREAS.map(a=>({a,s:compareStats(allReports(),a.id,now)}))
+  .sort((x,y)=>{const px=x.s.reliability.pct===null?-1:x.s.reliability.pct;
+   const py=y.s.reliability.pct===null?-1:y.s.reliability.pct;
+   return rankWorstFirst?px-py:py-px;});
+ const opts=sel=>AREAS.map(a=>'<option value="'+a.id+'"'+(a.id===sel?" selected":"")+">"+a.name+"</option>").join("");
+ const verdict=compareVerdict(areaName(compareA),compareStats(allReports(),compareA,now),
+  areaName(compareB),compareStats(allReports(),compareB,now));
+ $("#app").innerHTML='<section class="hero"><h1>Compare <em>areas</em></h1>'
+  +'<p>Moving? Check the light first. Reliability uses the longest available window, up to 30 days, in Africa/Lagos time.</p></section>'
+  +'<div class="note">Community-reported estimate, not official. Power can differ street by street because of transformers, so also ask residents before you decide.</div>'
+  +'<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">'
+  +"<h3 style='margin:0'>Ranked by reliability</h3>"
+  +'<button class="btn ghost smallbtn" id="rankToggle">'+(rankWorstFirst?"Show best first":"Show worst first")+"</button></div>"
+  +ranked.map((x,i)=>'<div class="rankrow"><span><b>'+(i+1)+". "+x.a.name+"</b> "+sampleBadge(x.s.hasSample)
+    +'<br><span class="small mut">Confidence: '+esc(x.s.confidence)+" • "+esc(x.s.basedOn)+"</span></span>"
+    +relBadge(x.s.reliability)+"</div>").join("")+"</div>"
+  +'<h2>Pick any two areas</h2><div class="vs">'
+  +'<div><label for="cmpA">First area</label><select id="cmpA">'+opts(compareA)+"</select></div>"
+  +'<div><label for="cmpB">Second area</label><select id="cmpB">'+opts(compareB)+"</select></div></div>"
+  +'<div class="vs">'+compareCard(compareA)+compareCard(compareB)+"</div>"
+  +'<div class="card"><h3>Plain-language verdict</h3><p style="font-size:18px;line-height:1.6;margin:0">'+esc(verdict)+"</p>"
+  +'<p class="honest">'+HONEST+" Sample data is labelled wherever seeded data is used.</p></div>";
+ $("#rankToggle").addEventListener("click",()=>{rankWorstFirst=!rankWorstFirst;renderCompare();});
+ $("#cmpA").addEventListener("change",e=>{compareA=e.target.value;renderCompare();});
+ $("#cmpB").addEventListener("change",e=>{compareB=e.target.value;renderCompare();});
+ bindCommon();
+}
+function renderAbout(){
+ $("#app").innerHTML='<section class="hero"><h1>About <em>NEPA Prophet</em></h1>'
+  +'<p>Built for Ilorin residents, students, traders and small businesses on low-end Android phones with weak data. No account. No login. Big tap targets. Plain English.</p></section>'
+  +'<h2>How it works</h2><div class="steps">'
+  +'<div class="card" style="margin:0"><div class="stepnum">1</div><h3>Report</h3><p class="mut">Tap Light On or Light Off for your area. We save only the area, status, time (UTC) and an anonymous random device id — never personal data.</p></div>'
+  +'<div class="card" style="margin:0"><div class="stepnum">2</div><h3>We learn the pattern</h3><p class="mut">Reports are grouped by area and hour of day in Africa/Lagos time (WAT). Reliability is the estimated share of hours with light over the last 7 days.</p></div>'
+  +'<div class="card" style="margin:0"><div class="stepnum">3</div><h3>You plan</h3><p class="mut">You get a plain forecast like “Light likely 18:00-22:00” with a tip — charge now, or plan for a power bank tonight. Confidence and report counts are always shown.</p></div></div>'
+  +'<div class="card"><h3>Honesty note — read this one</h3>'
+  +'<p class="mut">'+HONEST+' Starter figures are <b>Sample data</b>, labelled everywhere they are used, and are never presented as real statistics. '
+  +"A confident forecast window is only shown at Medium confidence or better (at least 10 reports over at least 3 days); below that you will see an “Early estimate” instead of a confident window. "
+  +"Power cuts follow feeders and transformers rather than neighbourhood names, so areas here are approximate and your street can differ from the next street. "
+  +"For decisions that matter — renting a house, moving a shop — also ask residents on that street.</p></div>"
+  +'<div class="card"><h3>Why this matters for government (Govern)</h3>'
+  +'<p class="mut">The “Worst areas this week” view on the Live Board ranks areas by lowest community-reported reliability over the last 7 days, with sample labels and confidence shown. '
+  +"A distribution company or state team could use that kind of public, community-reported picture to see where supply looks weakest, target questions and repairs, and check whether things improve — while remembering it is an estimate from residents, not official outage information.</p></div>"
+  +'<div class="card"><h3>Roadmap</h3><p class="mut">Finer areas (street / transformer level), then the same community-report pattern for water supply, waste collection, flooding and fuel queues.</p>'
+  +'<p class="mut">Reference/support build prepared for David with an AI coding agent (Muse). The registered Kwara hackathon participant builds his own prototype on site — check the official rules or ask a mentor for scoring and tool details. Per the organisers\' setup guide, participant AI credits cover Cline/OpenRouter use at the hackathon.</p></div>';
+ bindCommon();
+}
+function bindCommon(){
+ document.querySelectorAll("[data-detail]").forEach(b=>b.addEventListener("click",()=>{
+  detailArea=b.dataset.detail;view="detail";syncTabs();render();window.scrollTo(0,0);}));
+ document.querySelectorAll("[data-navto]").forEach(b=>b.addEventListener("click",()=>{
+  view=b.dataset.navto;syncTabs();render();window.scrollTo(0,0);}));
+}
+function syncTabs(){document.querySelectorAll("nav.tabs button").forEach(b=>{
+ b.classList.toggle("active",b.dataset.nav===view||(view==="detail"&&b.dataset.nav==="home"));});}
+function render(){
+ try{
+  if(view==="home")renderHome();
+  else if(view==="report")renderReport();
+  else if(view==="compare")renderCompare();
+  else if(view==="about")renderAbout();
+  else renderDetail();
+ }catch(e){showError("Something went wrong showing this page. Please reload — your saved reports on this device are not deleted by reloading.");
+  $("#app").innerHTML='<div class="card"><h3>Page could not load</h3><p class="mut">Check your data, then reload. If it keeps happening, try another browser.</p><button class="btn" onclick="location.reload()">Reload</button></div>';}
+}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.addEventListener("click",()=>{
+ view=b.dataset.nav;if(view!=="report")lastConfirm="";syncTabs();render();window.scrollTo(0,0);}));
+if(!storageOK)showError("Saving on this device is not available in this browser. You can still browse and report for this session.");
+render();
+</script>
+</body></html>
